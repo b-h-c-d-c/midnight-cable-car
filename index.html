@@ -190,7 +190,7 @@ nav button{box-shadow:0 6px 14px #02071a66}
 @media(max-width:380px){.go .sub{font-size:12px}}
 </style><canvas id="sky"></canvas>
 <div id="rail"><div id="car">
-<svg id="cab" viewBox="0 0 320 302" stroke="#151d32" stroke-width="3">
+<svg tabindex="0" id="cab" viewBox="0 0 320 302" stroke="#151d32" stroke-width="3">
 <defs>
 <linearGradient id="red" x2=".13" y2="1"><stop stop-color="#ff9457"/><stop offset=".68" stop-color="#e74528"/><stop offset=".87" stop-color="#c32b21"/><stop offset="1" stop-color="#741c29"/></linearGradient>
 <linearGradient id="light" x2="0" y2="1"><stop stop-color="#d56932"/><stop offset="1" stop-color="#fff6c4"/></linearGradient>
@@ -233,9 +233,9 @@ nav button{box-shadow:0 6px 14px #02071a66}
 <g stroke="none" fill="#ffd492"><circle cx="39" cy="113" r="2"/><circle cx="204" cy="97" r="2"/><circle cx="204" cy="221" r="2"/><circle cx="43" cy="220" r="2"/></g>
 <path d="M44 100Q120 122 206 87" fill="none" stroke="#653436" stroke-width="1.5"/>
 <g stroke="none"><circle cx="54" cy="103" r="13" fill="url(#lamp)"/><circle cx="54" cy="103" r="2.6" fill="#fff9c4"/><circle cx="73" cy="106" r="13" fill="url(#lamp)"/><circle cx="73" cy="106" r="2.6" fill="#fff9c4"/><circle cx="92" cy="108" r="13" fill="url(#lamp)"/><circle cx="92" cy="108" r="2.6" fill="#fff9c4"/><circle cx="111" cy="109" r="13" fill="url(#lamp)"/><circle cx="111" cy="109" r="2.6" fill="#fff9c4"/><circle cx="130" cy="108" r="13" fill="url(#lamp)"/><circle cx="130" cy="108" r="2.6" fill="#fff9c4"/><circle cx="149" cy="105" r="13" fill="url(#lamp)"/><circle cx="149" cy="105" r="2.6" fill="#fff9c4"/><circle cx="168" cy="101" r="13" fill="url(#lamp)"/><circle cx="168" cy="101" r="2.6" fill="#fff9c4"/><circle cx="187" cy="95" r="13" fill="url(#lamp)"/><circle cx="187" cy="95" r="2.6" fill="#fff9c4"/></g></svg></div></div>
-<header><button id="dev" aria-label="山顶线，查看行车日志"><svg viewBox="0 0 32 32" style="width:26px;height:26px" id="logo"></svg>山顶线　/　№ 1231</button><div class="tools"><button id="music" aria-label="开启声音"></button></div></header>
+<header><button id="dev" aria-label="山顶线，查看行车日志"><svg viewBox="0 0 32 32" style="width:26px;height:26px" id="logo"></svg>山顶线　/　№ 1231</button><div class="tools"><button id="homeButton" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="snap" aria-label="拍下山顶夜景" title="拍下山顶夜景"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button id="music" aria-label="开启声音"></button></div></header>
 <main id="hero"><div class="year">MIDNIGHT EXPRESS</div><h1>零点缆车</h1><div class="sub" id="subtitle">快上来，靠窗的位置给你留了。</div></main>
-<footer id="foot"><button id="start"><div class="route"><small>好友专座 <span>单程　01A</span></small><b>2026 <i><svg viewBox="0 0 24 24"><path d="M1 5L23 2M10 4l3 2-2 3M5 10l14-1q4 5 1 11L5 21Q2 16 5 10ZM4 16h17M12 10v6"/></svg></i> 2027</b><div class="serial"><em></em>№ 0x07EB</div></div><div class="stub"><svg viewBox="0 0 32 24"><path d="M1 21L11 6L16 13L23 2L31 21ZM8 11l3 1 2-2M18 10l5 1 3-4M5 4h4M7 2v4"/></svg>检票上车<small>BOARD ↗</small></div></button><div id="timer">距零点　<span id="clock"></span></div>
+<footer id="foot"><button id="start"><div class="route"><small>好友专座 <span>单程　01A</span></small><b>2026 <i><svg viewBox="0 0 24 24"><path d="M1 5L23 2M10 4l3 2-2 3M5 10l14-1q4 5 1 11L5 21Q2 16 5 10ZM4 16h17M12 10v6"/></svg></i> 2027</b><div class="serial"><em></em>№ 0x07EB</div></div><div class="stub"><svg viewBox="0 0 32 24"><path d="M1 21L11 6L16 13L23 2L31 21ZM8 11l3 1 2-2M18 10l5 1 3-4M5 4h4M7 2v4"/></svg>检票上车<small>BOARD ↗</small></div></button><div id="timer">距零点　<span aria-label="北京时间跨年倒计时" id="clock"></span></div>
 <div id="menu" hidden><small id="tip">轻点夜空，放一朵烟花</small><nav><button data-page="letter">拆封信</button><button data-page="wish">许个愿</button><button data-page="luck">抽张签</button><button id="pass">纪念票</button><button id="again" aria-label="重播烟花">↻</button></nav></div></footer>
 <div id="chat" hidden></div><style>
 #cab{pointer-events:auto;cursor:pointer}#chat{position:fixed;top:35%;left:50%;transform:translateX(-50%) rotate(3deg);padding:12px 16px;background:#fff1d1;color:#171e31;border-radius:12px;font-size:14px;white-space:nowrap;pointer-events:none}
@@ -405,6 +405,100 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#start.punched:after{opacity:1}}
 </style>
 
+<style>
+#map{touch-action:none}
+#map button.lit{animation:sparkIn .42s ease-out}
+#thread{filter:drop-shadow(0 0 1.5px #ffd787)}
+@keyframes sparkIn{from{scale:1.38;opacity:.55}to{scale:1;opacity:1}}
+#travel h2,#travel p{transition:opacity .25s}
+#travel,#rows{isolation:isolate}
+#rows button{transition:background .25s, transform .2s}
+#rows button.selected{box-shadow:0 0 0 1px #f6dc9a,0 4px 20px #120c2388}
+#rows button.selected svg{filter:drop-shadow(0 0 5px #fbd37a)}
+#stops{font-weight:500}
+#stops b{display:flex;gap:5px;align-items:center}
+#stops b:before{content:"";width:5px;height:5px;border-radius:50%;background:#ffdd9f;box-shadow:0 0 9px #ffce64}
+#stops i{border:0;height:1px;background:#e0cb9e68}
+#stops .done{color:#ffdda1}
+#stops .done+i{background:#f7d28a}
+.go #hero{top:44%;transform:translateY(-10%);animation:wordsUp .85s ease-out both}
+.go h1,.go .sub{transform:none}
+.go h1{margin:0 0 .14em;font-size:clamp(46px,min(14vw,10vh),96px);letter-spacing:.06em}
+.go .sub{font-size:clamp(15px,2.2vh,21px);letter-spacing:.18em;color:#fff8e6}
+@keyframes wordsUp{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+#snap,#finish,#homeButton{height:42px;min-width:42px;border:1px solid #ffe8bc55;background:#08183096;border-radius:50%;color:#ffdda1}
+#snap svg,#homeButton svg{width:20px;height:20px}
+#finish{position:fixed;bottom:max(5vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;border-radius:28px;padding:0 20px;z-index:3}
+#snap,#homeButton{display:none}
+.go #snap,.atTop #homeButton{display:inline-flex}
+.atTop #dev{letter-spacing:.06em}
+#modal .photo{width:min(94vw,46vh,410px);padding:13px 13px 20px;transform:rotate(-1deg)}
+.photo #close{background:#071530a3;color:white;border-radius:50%;top:17px;right:17px}
+#shot{width:100%;max-height:66dvh;object-fit:contain;display:block;user-select:auto;-webkit-touch-callout:default}
+.photo .primary{margin:12px auto 6px;height:42px;padding:0 18px}
+.photo small{display:block;letter-spacing:.05em}
+#flash{position:fixed;inset:0;background:#fff4d8;pointer-events:none;z-index:12;opacity:0}
+#flash.fire{animation:flash .37s ease-out}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+#menu nav button{min-width:48px}
+#menu nav button:hover{background:#fff2cd14}
+#menu{animation:appear .4s ease-in}
+#timer{letter-spacing:.18em}
+#clock{font-variant-numeric:tabular-nums}
+#map svg{overflow:visible}
+#cab{outline-offset:3px}
+#cab:focus-visible{outline:1px dashed #ffdf9d;border-radius:26px}
+#car{will-change:left}
+#rail{transition:opacity .6s,top 1s}
+#rail:after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:repeating-linear-gradient(90deg,transparent 0 44px,#dfc79566 44px 46px);background-size:46px 2px;pointer-events:none}
+.riding #rail:after{animation:track 1s infinite linear}
+@keyframes track{to{background-position:-46px 0}}
+.riding:not(.tracing) #car{animation:floatCab 9s ease-in-out infinite alternate}
+@keyframes floatCab{0%{left:46%}100%{left:54%}}
+#stops{line-height:1.6}
+#travel p{padding:0 4px}
+#travel h2{letter-spacing:.06em}
+#sky{touch-action:none}
+#choice #status{background:#081b37db;border-color:#f4ddae66}
+body.home #start:not(.punched){animation:appear .45s}
+#shot{max-height:65dvh}
+#modal .photo{width:min(90vw,42vh,430px)}
+@media(orientation:landscape){#modal .photo{width:min(78vw,76vh,630px)}}
+#timer{margin-top:2vh}
+#timer:not(.last) #clock{font-size:16px;letter-spacing:.14em}
+#travel p{text-shadow:0 1px 4px #091123,0 1px 12px #020821}
+#travel{top:max(11%,68px)}
+@media(max-height:560px){#travel{top:16%}}
+#cab{transform-origin:50% 0}
+#snap:active svg{transform:scale(.92)}
+#rows button small{letter-spacing:0}
+#map .lit{pointer-events:none}
+#status:empty{display:none}
+#tip{background:#08192fd4}
+#timer.last{font-size:0;position:fixed;top:13%;width:100%;left:0;pointer-events:none}
+#timer.last #clock{font:italic 66px Georgia;color:#ffdf9f;text-shadow:0 3px 12px #050b20}
+body.counting:not(.go) #hero{opacity:0;animation:none}
+body.counting #finish{display:none}
+@media(max-height:700px) and (orientation:portrait){
+#travel{top:11.5%}#travel h2{font-size:25px;margin:3px 0}
+#travel p{line-height:1.48;font-size:13px}
+.riding #rail{top:32%}.riding #car{width:min(57vw,32vh)}
+#voyage #choice{bottom:max(1vh,env(safe-area-inset-bottom))}
+#choice #status{font-size:12px;padding:5px 9px}
+#map{top:49%}
+}
+@media(max-width:365px){
+header{padding-inline:12px}#dev{padding:0 3px;gap:6px;font-size:10px}.tools{gap:4px}
+#rows button{font-size:13px}
+#snap,#music,#homeButton{min-width:37px;width:37px;height:37px}
+#stops{gap:5px}
+#menu nav button{min-width:46px}
+}
+@media(max-height:510px) and (orientation:landscape){.riding:not(.tracing) #car{animation:none}.go #hero{top:43%;right:0}#map{width:min(48vh,33vw);top:70%}#map button{width:30px;height:30px}#map button:before{inset:0}#travel{top:17%}#modal .photo{width:min(60vw,340px)}}
+</style>
+<button id="finish" hidden>跳过烟花秀　›</button>
+<div id="flash"></div>
+
 <script>
 const $=id=>document.getElementById(id),c=$('sky'),g=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),R=Math.random,T=2*Math.PI
 for(let j=0;j<16;j++)$('logo').innerHTML+='<path transform="rotate('+j*22.5+' 16 16)" d="M16 11V'+(j%2?6:2)+' M16 15v1"/>'
@@ -571,8 +665,8 @@ function frame(now){
 if(document.hidden||now-previousFrame<(stage===3||!$('modal').hidden||$('shell').open?85:lightDevice?31:15)){requestAnimationFrame(frame);return}
 previousFrame=now
 g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(bg,0,0,W,H);g.globalCompositeOperation='lighter'
-skyExtra(g,W,H,now,trip.route)
-if(stage<0&&now>next&&!quiet&&$('modal').hidden&&!$('shell').open){let side=R()<.5?.18:.82;launch(W*(playing&&stage<0?R()*.8+.1:side+R()*.11-.055),H*(playing&&stage<0?.15+R()*.36:.39+R()*.06),S*(.13+R()*(playing?.18:.1)),colors[Math.floor(R()*5)]);next=now+(showing?310:stage>=0?2800:playing?1050:1420)}
+if(showing&&trip.route>=0){g.save();g.globalAlpha=.35;skyExtra(g,W,H,now,trip.route);g.restore()}else skyExtra(g,W,H,now,trip.route)
+if(!showing&&stage<0&&now>next&&!quiet&&$('modal').hidden&&!$('shell').open){let side=R()<.5?.16:.84;launch(W*(playing&&stage<0?R()*.8+.1:side+R()*.11-.055),H*(playing&&stage<0?.16+R()*.32:.37+R()*.055),S*(.13+R()*(playing?.18:.1)),colors[Math.floor(R()*5)]);next=now+(showing?310:stage>=0?2800:playing?1050:1420)}
 rockets=rockets.filter(o=>{let t=(now-o.t)/820;if(t>=1){burst(o.x,o.y,o.r,o.col,0,o.style);return false}
 let y=o.y+(Y-o.y)*(1-t)**1.6,x=o.x+o.dx*(1-t)
 for(let j=0;j<24;j++){let u=t-j*.006;if(u<0)break;let yy=o.y+(Y-o.y)*(1-u)**1.6;line(o.x+o.dx*(1-u)+R()*2,yy,o.x+o.dx*(1-u),yy+3,o.col,1.5,1-j/24)}
@@ -595,9 +689,10 @@ for(let [dx,dy,life,phase,color,delay,bx,by] of o.pts){
  g.fillStyle='#fff5dc';g.fillRect(X-.6,Z-.6,1.2,1.2)
  if(phase<(shape?2.8:1))glow(g,X,Z,5,color,a*twinkle*.79)}
 return true})
+if(formationStart!==null)formation(g,W,H,now-formationStart)
 for(let i=1;i<(quiet?0:lightDevice?38:80);i++){g.globalAlpha=.28+i%4*.12;g.fillStyle='#fff7dd';g.beginPath();g.arc((i*157.82+now*.008)%W,(i*61.45+now*(.012+i%4*.005))%H,.5+i%5*.33,0,T);g.fill()}
 requestAnimationFrame(frame)}
-function opening(){burst(W*.17,H*(W<H?.395:.32),S*(W<H?.215:.275),colors[0],220,"willow");burst(W*.88,H*(W<H?.39:.37),S*.21,colors[1],45,"rings");burst(W*.79,H*.475,S*.11,colors[2],110,"peony")}
+function opening(){burst(W*.18,H*(W<H?.395:.32),S*(W<H?.215:.275),colors[0],220,"willow");burst(W*.84,H*(W<H?.385:.37),S*.21,colors[1],45,"rings");burst(W*.79,H*.475,S*.11,colors[2],110,"peony")}
 opening();next=performance.now()+950;requestAnimationFrame(frame)
 function sound(hz){
 if(muted||!ac||document.hidden)return
@@ -668,7 +763,7 @@ $('cab').onclick=()=>{if(playing)return;let v=$('chat');v.hidden=false;v.textCon
 icon();$('music').onclick=toggle
 setInterval(()=>{if(!muted&&!document.hidden){let n=[220,330,494,0,554,659,0,330,196,294,440,587,0,370,494,0,165,247,370,0,440,659,587,0,196,294,494,0,440,330,294,0][beat++%32];if(n)sound(n)}},530)
 let jobs=[],notice
-function tip(s){clearTimeout(notice);$('tip').textContent=s;notice=setTimeout(()=>$('tip').textContent='轻点夜空，放一朵烟花',4200)}
+function tip(s){clearTimeout(notice);$('tip').textContent=s;notice=setTimeout(()=>$('tip').textContent='点夜空放烟花，按相机拍照',4200)}
 let trip={route:-1,stars:0,pack:-1,letter:false,wish:false,fortune:''},stage=-1
 const routes=['北极光线','流星谷线'],packs=['金色垂柳','星环漫游','猫咪特供']
 const patterns=[['palm','willow','chrysanthemum','willow','palm'],['rings','saturn','star','saturn','rings'],['crackle','rings','pixel','rings','crackle']]
@@ -690,14 +785,16 @@ function skyExtra(ctx,w,h,t,route){
  for(let j=0;j<7;j++){
  let u=(t/2400+j*.319)%1,x=w*((j*.34)%1+.48-u*.89),y=h*(.07+.09*(j%4)+u*.25)
  let grad=ctx.createLinearGradient(x,y,x+w*.21,y-h*.059)
- grad.addColorStop(0,'#ffecab');grad.addColorStop(1,'#ffb4a000');ctx.globalAlpha=Math.sin(u*Math.PI)
- ctx.strokeStyle=grad;ctx.lineWidth=w/450+1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*.21,y-h*.059);ctx.stroke();glow(ctx,x,y,6,'#ffdaa1')
+ grad.addColorStop(0,'#ffecab');grad.addColorStop(1,'#ffb4a000');ctx.globalAlpha=Math.sin(u*Math.PI)*(ctx===g&&showing?.18:.87)
+ ctx.strokeStyle=grad;ctx.lineWidth=w/450+1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*.21,y-h*.059);ctx.stroke();glow(ctx,x,y,6,'#ffdaa1',ctx.globalAlpha)
  }}
  ctx.restore()
 }
 function heading(n,title,line){
- stage=n;$('headline').textContent=title;$('dialogue').innerHTML=line
- $('stops').innerHTML=['选线','寻星','点火'].map((v,i)=>i===n?'<b>0'+(i+1)+' '+v+'</b>':(i<n?'✓ ':'')+v).join('<i></i>')
+ stage=n
+ if(!quiet&&Element.prototype.animate)for(let el of [$('travel'),$('choice')])el.animate([{opacity:0,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:460,easing:'ease-out'})
+ $('headline').textContent=title;$('dialogue').innerHTML=line
+ $('stops').innerHTML=['选线','寻星','回信','点火'].map((v,i)=>i===(n===2?3:n)?'<b>0'+(i+1)+' '+v+'</b>':(i<(n===2?3:n)?'<span class="done">✓ '+v+'</span>':v)).join('<i></i>')
  $('status').textContent='';$('rows').replaceChildren();$('map').hidden=n!==1;$('advance').hidden=true;$('express').hidden=false
  document.body.classList.toggle('tracing',n===1)
 }
@@ -711,6 +808,9 @@ function options(labels,notes,offset,choose){
 }
 function advance(text,fn){$('advance').hidden=false;$('advance').textContent=text;$('advance').onclick=fn}
 function depart(){
+ document.body.classList.remove('home','atTop')
+ $('cab').setAttribute('tabindex','-1')
+ 
  drawer=null;
  if(playing)roll();document.querySelectorAll('#menu .seen').forEach(el=>el.classList.remove('seen'));draft=null
  delete document.body.dataset.launched
@@ -721,7 +821,7 @@ function depart(){
  document.body.classList.remove('go');document.body.classList.add('riding')
  $('hero').hidden=$('menu').hidden=$('timer').hidden=$('chat').hidden=true
  $('voyage').hidden=false;$('start').classList.add('punched');$('start').disabled=true
- setTimeout(()=>$('start').hidden=true,910);playing=true
+ setTimeout(()=>{if(playing)$('start').hidden=true},910);playing=true
  heading(0,'今晚，走哪条路？',pick(['黑猫想追极光，白猫想追流星。<br>司机投票，一比一。你来定。','黑猫往左打，白猫往右拐。<br>方向盘交给你，救一下。','两位司机为风景吵了三站。<br>它们决定听乘客的。']))
  options(routes,['绕过会发光的雪岭','去看一场流星雨'],0,i=>{
  trip.route=i;$('status').textContent=story.reaction[i]
@@ -730,7 +830,7 @@ function depart(){
 }
 function starMap(){
  flowers=[];rockets=[]
- heading(1,'帮司机认个路',pick(['两只猫把导航坐没电了。','白猫把地图折成了纸飞机。','黑猫说它记得路，已经绕了三圈。'])+'<br>点亮窗外的星星，拼出回山顶的路。')
+ heading(1,'帮司机认个路',pick(['两只猫把导航坐没电了。','白猫把地图折成了纸飞机。','黑猫说它记得路，已经绕了三圈。'])+'<br>轻点或滑过星星，连出回山顶的路。')
  let points=marks[trip.route],map=$('map'),lit=new Set()
  map.innerHTML='<svg viewBox="0 0 100 100"><path stroke="#ffddb366" stroke-width=".45" stroke-dasharray="1 2" d="M'+points.join(' L')+'"/><path id="thread" stroke="#ffdf91" stroke-width=".85" /></svg>'
  $('status').textContent='已点亮 0 / '+points.length+'　·　顺序不限'
@@ -749,6 +849,21 @@ function starMap(){
  }}
  map.append(btn)
  })
+ let touch=null,previous=null
+ function light(e){
+ if(touch!==e.pointerId)return
+ let r=map.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ let [px,py]=previous||[x,y],dx=x-px,dy=y-py
+ let buttons=map.querySelectorAll('button')
+ points.forEach(([a,b],i)=>{
+ let u=a*r.width/100-px,v=b*r.height/100-py,t=Math.max(0,Math.min(1,(u*dx+v*dy)/(dx*dx+dy*dy||1)))
+ if(!lit.has(i)&&Math.hypot(u-dx*t,v-dy*t)<Math.min(28,r.width*.095))buttons[i].click()
+ })
+ previous=[x,y]
+ }
+ map.onpointerdown=e=>{if(!e.isPrimary)return;touch=e.pointerId;previous=null;map.setPointerCapture(touch);light(e)}
+ map.onpointermove=light;map.onpointerup=map.onpointercancel=()=>{touch=null}
+ 
 }
 const mist=$('mist'),ink=mist.getContext('2d')
 let mode='',penID=null,prevPoint=null,paths=[],erased=new Set()
@@ -830,8 +945,8 @@ function leaveRift(){
 function packStation(){
  heading(2,'第一束，听你的',story.guide)
  options(packs,['满天金雨','双环与星星','藏了一只猫'],2,i=>{
- trip.pack=i;let index=[0,1,2][i]
- burst(W*.5,H*.32,S*.15,colors[index],0,patterns[i][2])
+ trip.pack=i;flowers=[];let index=[0,1,2][i]
+ burst(W*.76,H*.38,S*.132,colors[index],0,patterns[i][2])
  $('status').textContent=['山顶预报，今晚局部有金雨。','土星离得远，先把光环借来了。','猫说肖像费可以用小鱼干结算。'][i]
  $('express').hidden=true;advance('点火，迎接 2027',()=>show())
  })
@@ -870,7 +985,84 @@ $('pass').onclick=()=>{
  $('redo').onclick=()=>{$('close').click();depart()}
 }
 
+const homeHTML=$('hero').innerHTML
+const digits=['01110/10001/00001/00010/00100/01000/11111','01110/10001/10011/10101/11001/10001/01110','01110/10001/00001/00010/00100/01000/11111','11111/00001/00010/00100/01000/01000/01000']
+const fleet=[]
+digits.forEach((glyph,k)=>glyph.split('/').forEach((row,j)=>[...row].forEach((v,i)=>{
+ if(v==='1')fleet.push([i+k*6-11,j-3,R(),R()])
+})))
+let formationStart=null,film=0
+function formation(ctx,w,h,elapsed,still=false){
+ if(elapsed<0||elapsed>4850)return
+ let step=Math.min(w*.031,h*.032),radius=Math.max(1.2,step*.164)
+ ctx.save();ctx.globalCompositeOperation='lighter'
+ for(let [x,y,a,b] of fleet){
+ let k=still||quiet?1:Math.max(0,Math.min(1,(elapsed-360*a)/1180)),v=1-(1-k)**3
+ let px=w*.5+x*step+(1-v)*w*(b-.5)*.85,py=h*.287+y*step+(1-v)*h*(.39+a*.16)
+ let alpha=Math.min(1,k*4,Math.max(0,(4850-elapsed)/740))*(.86+.14*Math.sin(elapsed*.006+12*b))
+ glow(ctx,px,py,radius*4.2,'#ff9136',alpha*.77)
+ ctx.fillStyle='#fff1bd';ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(px,py,radius,0,T);ctx.fill()
+ }
+ ctx.restore()
+}
+function schedule(ms,fn){jobs.push(setTimeout(fn,ms))}
+function finishRide(){
+ $('start').hidden=true;
+ jobs.forEach(clearTimeout);jobs=[];formationStart=null;showing=false;next=performance.now()+800
+ $('finish').hidden=true;$('hero').hidden=true;$('dev').disabled=false;$('menu').hidden=false
+ document.body.classList.add('atTop')
+ tip(trip.letter?'点夜空放烟花，按相机留下这一刻。':pick(['窗边那封信，写给 01A 的你。','座位底下藏了封信，拆开看看。','先拆封信，或者拍一张山顶夜景。']))
+}
+$('finish').onclick=finishRide
+function showSequence(wait){
+ const pack=patterns[trip.pack]||['palm','saturn','star','crackle','willow']
+ next=Infinity
+ const fire=(ms,x,y,size,i,kind)=>schedule(wait+ms,()=>launch(W*x,H*y,S*size,colors[i],kind))
+ for(let i of [0,4,1,3,2])fire([0,540,1070,695,170][i],.12+.19*i,.19+Math.abs(i-2)*.102,.21+(.035*(2-Math.abs(i-2))),i,pack[i])
+ if(!quiet){fire(1850,.12,.27,.17,4,'crackle');fire(1960,.88,.27,.17,4,'crackle')}
+ schedule(wait+2280,()=>{formationStart=performance.now();sound(440)})
+ schedule(wait+3270,()=>{
+ $('hero').innerHTML='<h1>新年快乐</h1><div class="sub">期待今年可以见面。</div>'
+ $('hero').hidden=false;sound(659)
+ })
+ if(!quiet){fire(3940,.085,.36,.135,0,'willow');fire(4060,.915,.36,.135,4,'willow')}
+ schedule(wait+6700,finishRide)
+}
+$('homeButton').onclick=()=>{
+ jobs.forEach(clearTimeout);jobs=[];clearTimeout(notice);formationStart=null
+ document.body.classList.remove('go','atTop','riding','tracing');document.body.classList.add('home')
+ $('menu').hidden=true;$('hero').innerHTML=homeHTML;$('hero').hidden=false
+ $('start').classList.remove('punched');$('start').disabled=false;$('start').hidden=false
+ $('timer').hidden=Date.now()>=target;remainingSeconds=null
+ flowers=[];rockets=[];trip.route=-1;trip.ink=null;playing=showing=false
+ $('cab').setAttribute('tabindex','0');roll();$('subtitle').textContent=pick(doors);tick();opening();next=performance.now()+1050
+}
+$('cab').setAttribute('role','button');$('cab').setAttribute('aria-label','和猫司机聊聊')
+$('cab').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('cab').onclick()}}
+$('snap').onclick=()=>{
+ let photo=document.createElement('canvas'),ctx=photo.getContext('2d')
+ let w=photo.width=1080,h=Math.round(w*H/W);h=Math.max(520,Math.min(2360,h));photo.height=h+245
+ ctx.fillStyle='#ffeacc';ctx.fillRect(0,0,w,h+245)
+ ctx.drawImage(c,22,22,w-44,h-22)
+ if(!showing&&!flowers.length&&!rockets.length)formation(ctx,w,h,2400,true)
+ ctx.fillStyle='#0b1839b3';ctx.fillRect(52,54,224,54)
+ ctx.font='24px monospace';ctx.fillStyle='#ffdf9a';ctx.fillText('01A  /  '+story.code,71,89)
+ ctx.fillStyle='#962f24';ctx.font='86px ink';ctx.fillText('零点缆车',56,h+120)
+ ctx.fillStyle='#484053';ctx.font='34px KaiTi,serif';ctx.fillText('期待今年可以见面。',61,h+194)
+ ctx.textAlign='right';ctx.fillStyle='#a03424';ctx.font='italic 82px Georgia';ctx.fillText('2027',1010,h+125)
+ ctx.font='27px monospace';ctx.fillText((routes[trip.route]||'山顶直达线')+'   /   '+String(++film).padStart(2,'0'),1010,h+194)
+ $('flash').classList.remove('fire');void $('flash').offsetWidth;$('flash').classList.add('fire')
+ $('modal').hidden=false;$('card').parentElement.classList.add('photo')
+ $('card').innerHTML='<img alt="山顶夜景快照" id="shot"><button class="primary" id="saveShot">保存照片</button><small>也可以长按图片保存</small>'
+ $('shot').src=photo.toDataURL('image/jpeg',.94)
+ $('saveShot').onclick=()=>{let link=document.createElement('a');link.href=$('shot').src;link.download='山顶夜景-'+film+'.jpg';link.click()}
+ focusCard()
+}
+
 function show(auto=false){
+ document.body.classList.remove('atTop','home');$('cab').setAttribute('tabindex','-1')
+ $('finish').hidden=false
+ 
  clearTimeout(notice);
 $('rift').hidden=true;mode='';penID=null;$('clearFog').hidden=false
 stage=-1;$('voyage').hidden=true;document.body.classList.remove('riding','tracing')
@@ -879,7 +1071,7 @@ $('shell').close();$('dev').disabled=true
 if(auto){if($('words')&&!posting)draft=$('words').value;if(!posting)$('close').click();burst(W*.5,H*.27,S*.26,colors[0],0,'star')}
 
 
-document.body.classList.add('go');$('start').classList.add('punched');$('start').disabled=true;setTimeout(()=>$('start').hidden=true,910);$('chat').hidden=true
+document.body.classList.add('go');$('start').classList.add('punched');$('start').disabled=true;setTimeout(()=>{if(playing)$('start').hidden=true},910);$('chat').hidden=true
 playing=showing=true;jobs.forEach(clearTimeout);jobs=[];$('hero').hidden=true;$('menu').hidden=true;$('timer').hidden=true
 let delay=(auto||document.body.dataset.launched)?0:2020;document.body.dataset.launched="1"
 let wait=trip.ink&&!auto?3030+delay:0
@@ -887,17 +1079,17 @@ if(wait){
  flowers=[];rockets=[];next=performance.now()+wait
  jobs.push(setTimeout(()=>launch(W*.5,H*.32,Math.min(S*.34,H*.225),'#ffd08a','drawing'),delay))
 }
-for(let i=0;i<5;i++)jobs.push(setTimeout(()=>launch(W*(.12+i*.19),H*(.22+Math.abs(2-i)*.09),S*.27,colors[i],(patterns[trip.pack]||["palm","saturn","star","crackle","willow"])[i]),wait+i*165))
-jobs.push(setTimeout(()=>{$('hero').innerHTML='<div class="year">2027</div><h1 style="font-size:min(15vw,98px)">新年快乐</h1><div class="sub">期待今年可以见面。</div>';$('hero').hidden=false},wait+3050))
-jobs.push(setTimeout(()=>{$('hero').hidden=true;showing=false;$('dev').disabled=false;$('menu').hidden=false;tip(pick(['有人往你座位底下塞了封信','信在窗边，猫说不是它写的。','01A 乘客，有一封信等你拆。']))} ,wait+6450))}
+showSequence(wait)
+}
 $('start').onclick=()=>{depart()};$('again').onclick=()=>show()
 c.onpointerdown=e=>stage!==1&&launch(e.clientX,Math.min(e.clientY,Y-24),S*(.16+R()*.15),colors[Math.floor(R()*5)])
 const target=Date.parse('2027-01-01T00:00:00+08:00')
 let prev=target-Date.now()
 let remainingSeconds;function tick(){let d=target-Date.now(),s=Math.ceil(d/1000);if(remainingSeconds===s)return;remainingSeconds=s
+$('timer').classList.toggle('last',s<=10&&s>0);document.body.classList.toggle('counting',s<=10&&s>0&&stage<0)
 if(d<=0){if(!playing&&prev!==0&&$('subtitle').textContent!==story.after){$('subtitle').textContent=story.after}$('timer').hidden=true;if(prev>0){show(true)}}
 else{$('clock').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(' : ');if(s<=10&&stage===3)$('riftLabel').textContent='距真实零点还有 '+s+' 秒';if(s<=10&&stage>=0){$('stops').textContent='距零点还有 '+s+' 秒 · 即将自动点火'}
-if(s<=10&&stage<0){$('timer').hidden=false;$('clock').textContent=s;$('menu').hidden=true}}
+if(s<=10&&stage<0){if(s>0&&s<4)sound(494);$('timer').hidden=false;$('clock').textContent=s;$('menu').hidden=true}}
 prev=d}
 setTimeout(tick,0);setInterval(()=>{if(!document.hidden)tick()},250)
 let slips=[['靠窗签','坐车有窗，拍照有光。','宜挑一条没走过的路。'],['加餐签','结账的时候发现还有张券。','宜再来一份甜品。'],['准点签','刚到车站，车也刚到。','宜从容出门。'],['空白签','有一天，日历上什么安排都没有。','宜谁也不约。'],['返场签','喜欢的店重开，想见的人重逢。','宜坐老位置。'],['顺风签','回去的路，比来时轻快。','宜把窗户打开一点。'],['满电签','手机和你都能睡到满电。','宜关闭工作通知。'],['一次通过签','代码一遍就跑通，连你自己都不信。','宜先保存，再怀疑人生。'],['见面签','今年的“下次约”，终于有了具体日期。','宜直接发定位。'],['睡到自然醒签','闹钟请假，窗帘加班。','宜把早午饭合成一顿。'],['意外之财签','换季那件外套，口袋里还有钱。','宜先摸口袋再洗衣服。'],['饭搭子签','你说随便，对方刚好知道吃什么。','宜加一份脆薯。'],['早下班签','最后一分钟，没人说“等一下”。','宜提前收好充电线。'],['好天气签','想去海边的那天，刚好放晴。','宜临时起意。'],['快乐翻倍签','你的冷笑话，终于有人接得住了。','宜发给我试试。'],['松弛签','没回的消息，睡醒再说。','本签对我也有效。']],last=-1
@@ -962,7 +1154,7 @@ if(id==='letter')$('done').onclick=()=>{flag('letter');trip.letter=true;$('close
 if(id==='luck')$('draw').onclick=()=>page('luck')
 if(id==='wish')setupWish();focusCard()}
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>page(el.dataset.page))
-$('close').onclick=()=>{if(posting)return;$('card').parentElement.classList.remove('pass');$('modal').hidden=true;$('card').replaceChildren();oldFocus?.focus({preventScroll:true});oldFocus=null}
+$('close').onclick=()=>{if(posting)return;$('card').parentElement.classList.remove('pass','photo');$('modal').hidden=true;$('card').replaceChildren();oldFocus?.focus({preventScroll:true});oldFocus=null}
 $('modal').onclick=e=>{if(e.target===$('modal'))$('close').click()};onkeydown=e=>{if(e.key==='Escape')$('close').click()}
 
 const shell=$('shell'),log=$('log')
