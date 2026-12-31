@@ -1,0 +1,864 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="两只猫开车，一人一封随机来信。画一笔，让它在夜空里绽放。"><meta property="og:title" content="零点缆车 · 给你一张去往 2027 的票"><meta property="og:description" content="猜猜你的信和我的会不会一样？"><title>零点缆车 · 2027 跨年烟花</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060b21;color:#fff8ed;font:15px "PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;--gold:#ffdda4;user-select:none}
+canvas,main,header,footer,section{position:fixed;inset:0}canvas{width:100%;height:100%;touch-action:none}main,header,footer,section{pointer-events:none;text-align:center}button,input{font:inherit;pointer-events:auto}button{cursor:pointer;color:inherit;border:none;background:none;transition:.25s;letter-spacing:.1em}button:hover{filter:brightness(1.15);transform:translateY(-2px)}button:active{transform:scale(.97)}
+header{bottom:auto;display:flex;align-items:center;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) 4vw;color:var(--gold);letter-spacing:.24em;font-size:13px}header span,button{display:inline-flex;align-items:center;justify-content:center;gap:10px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.4}
+#music{width:42px;height:42px;border-radius:50%;border:1px solid #ffefd355;background:#10142b66}#music.on{background:#ffdcaa30}
+main{top:44%;bottom:auto;transform:translateY(-50%);text-shadow:0 3px 18px #030923}
+.year{display:flex;gap:16px;align-items:center;justify-content:center;font:20px Georgia,serif;letter-spacing:.25em;color:var(--gold)}.year:before,.year:after{content:"";width:66px;height:1px;background:linear-gradient(90deg,transparent,#ffda95)}.year:after{transform:rotate(180deg)}
+h1,h2{font-family:"STKaiti","Kaiti SC","KaiTi","Songti SC",serif;font-weight:400}h1{font-size:clamp(66px,9vw,128px);margin:.14em 0 .15em;line-height:1.24;letter-spacing:.04em;text-shadow:0 0 26px #ffc78c55,0 2px 10px #0c102b}h1 i{font-style:normal;display:inline-block;width:.48em;margin-left:-.12em;color:var(--gold)}
+.sub{font-size:clamp(14px,1.4vw,19px);letter-spacing:.15em;line-height:2}
+.primary{background:linear-gradient(110deg,#ffeac5,#f7ce91);color:#42291c;border-radius:36px;padding:0 32px;height:52px;box-shadow:0 0 30px #ffc57340,inset 0 1px #fff9de;font-weight:500;letter-spacing:.14em}
+#start{margin-top:clamp(24px,5vh,55px)}
+footer{top:auto;padding-bottom:max(4vh,env(safe-area-inset-bottom));text-shadow:0 1px 6px #000;color:#fff1d9}
+#clock{font:24px Georgia;letter-spacing:.16em;margin-top:8px;font-variant-numeric:tabular-nums}small{font-size:12px;letter-spacing:.25em}
+nav{display:flex;justify-content:center;gap:8px;margin-top:16px}nav button{background:#0c163bbc;border:1px solid #ffe4b450;border-radius:28px;padding:12px 18px;font-size:14px;backdrop-filter:blur(10px)}
+section{display:grid;place-items:center;pointer-events:auto;background:#03082063;backdrop-filter:blur(5px);overflow:auto;padding:18px}
+article{position:relative;padding:38px 16px 32px;width:min(100%,425px);border-radius:22px;border:1px solid #ffd99566;background:linear-gradient(155deg,#232949f7,#090f27fa);box-shadow:0 30px 80px #0006}h2{font-size:32px;margin:15px auto;color:var(--gold)}p{line-height:2;letter-spacing:.04em;margin:16px auto 26px}article small{color:var(--gold)}#close{position:absolute;right:10px;top:10px;width:36px;height:36px;font-size:24px;font-weight:200}input{display:block;background:#fff1;border:1px solid #fff5;width:90%;margin:20px auto;color:white;padding:14px;border-radius:12px;font-size:16px;user-select:text}
+[hidden]{display:none!important}main,article,footer{animation:appear .65s ease-out}@keyframes appear{from{opacity:0}}
+@media(max-width:600px){header{padding-inline:20px}main{top:45%}.year{font-size:16px}h1{font-size:19vw;margin:.22em 0}.sub{letter-spacing:.08em}nav button{padding:11px 12px;font-size:13px;gap:6px}nav svg{width:17px}p{font-size:14px}#start{height:48px}}
+@media(max-height:520px){h1{font-size:56px;margin:0}#start{margin-top:8px;height:40px}footer{padding-bottom:8px}#clock{font-size:18px}nav{margin-top:4px}}
+</style>
+<style>
+body{color:#fff1d3}
+header{padding: max(15px,env(safe-area-inset-top)) 5vw;font: bold 11px monospace;color:#ffdbac}
+main{top:21%;text-shadow:0 2px 6px #071737}
+h1{font:bold min(14vw,10vh) "STKaiti","KaiTi","Songti SC",serif;letter-spacing:.045em;margin:6px auto 10px;transform:rotate(-4deg);color:#ffebc6;text-shadow:2px 3px #8f362c,4px 6px #15233f}
+.sub{font-size:clamp(13px,1.9vh,18px);letter-spacing:.12em;transform:rotate(-4deg)}
+.year{font:italic bold 12px Georgia;letter-spacing:.24em;transform:rotate(-4deg);color:#ffb889}
+.year:before,.year:after{width:25px}
+#rail{position:fixed;top:39%;width:120vw;left:-10vw;height:4px;background:#0a1223;transform:rotate(-9deg);box-shadow:0 6px #101631;pointer-events:none}
+#car{position:absolute;width:min(63vw,39vh);left:50%;top:0;transform:translateX(-50%) rotate(9deg);transform-origin:50% 0;transition:left 2.6s cubic-bezier(.55,.02,.91,.64)}
+#cab{stroke:#151d32;stroke-width:3;width:100%;height:auto;display:block;animation:sway 5s ease-in-out infinite;transform-origin:50% 0;filter:drop-shadow(1px 10px 9px #08132b55)}
+@keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.go #car{left:130%;transition-delay:.45s}.go #rail{opacity:0;transition:opacity .8s 2.42s}.go main{top:45%}
+footer{bottom:max(4vh,env(safe-area-inset-bottom));padding:0}
+#timer{font:12px monospace;letter-spacing:.1em;margin-top:2vh}#clock{display:inline;font:inherit;letter-spacing:.07em}
+#start{pointer-events:auto;position:relative;display:inline-flex;width:min(89vw,460px);height:clamp(82px,13vh,115px);margin:0;padding:0;gap:0;background:#ffe9c3;color:#17283a;border-radius:7px;box-shadow:none;transform:rotate(-2deg);mask:radial-gradient(circle at 72% 0,transparent 7px,#000 7.5px) intersect,radial-gradient(circle at 72% 100%,transparent 7px,#000 7.5px)}
+#start:hover{transform:rotate(0deg)}
+.route{width:72%;padding:0 5%;text-align:left}
+.route b{display:flex;align-items:center;justify-content:space-between;font:bold clamp(24px,7vw,35px) Georgia;letter-spacing:0}
+.route i{font:normal 22px Georgia;color:#b2362a}
+.route small{display:block;font:bold 10px monospace;letter-spacing:.08em;color:#a63826}
+.route em{display:block;height:12px;margin-top:7px;background:repeating-linear-gradient(90deg,#162638 0 1px,transparent 1px 3px,#162638 3px 6px,transparent 6px 7px,#162638 7px 9px,transparent 9px 13px,#162638 13px 14px,transparent 14px 16px)}
+.stub{border-left:2px dashed #762a21;width:28%;height:100%;background:#cb412e;color:#fff0cd;display:grid;place-content:center;font:bold 17px/1.7 "STKaiti",serif}
+.stub small{font:10px monospace;letter-spacing:.14em}
+article{background:#ffedcb;color:#182a3e;border-radius:5px;border:5px double #ac4734}
+article small,h2{color:#a5362a}.primary{background:#b53827;color:#fff0cf;border-radius:6px;box-shadow:none}
+input{background:#fff5df;border-color:#a94739;color:#122338}
+nav button{background:#ffebc9;color:#172638;border-radius:5px}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.11;mix-blend-mode:screen}
+@media(max-height:550px) and (orientation:landscape){main{left:0;right:50%;top:26%}#car{left:67%;width:53vh}#rail{top:28%}#start{width:300px;height:78px}footer{bottom:2vh}.go main{right:0}}
+</style>
+<style>
+/* Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:ink;src:url(data:font/ttf;base64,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)}
+h1{font:normal min(16.5vw,10.8vh) ink,serif;letter-spacing:.035em;line-height:1.14;color:#ffebbf;text-shadow:0 2px #ce894e,1px 4px #873f30,0 6px 18px #06132f;margin:6px 0 10px}
+.year{font:normal 11px Georgia;letter-spacing:.31em;color:#ffce8c}
+.year:before,.year:after{width:45px}
+.sub{font-size:clamp(13px,1.8vh,17px);color:#ffedd4;letter-spacing:.16em;font-family:"STKaiti","KaiTi",serif}
+header{font-size:11px;letter-spacing:.12em}
+#rail{height:3px;box-shadow:0 5px #0e1a31,0 -1px #d9c2a877}
+#car{width:min(67vw,38vh)}
+#cab{filter:drop-shadow(0 10px 14px #07112477)}
+#start{width:min(88vw,420px);height:clamp(90px,13.5vh,119px);background:linear-gradient(110deg,#f9dca8,#fff0cb 45%,#ffe2af);transform:rotate(-1.4deg);border-radius:9px}
+#start:before{content:"";position:absolute;inset:5px 29.7% 5px 5px;border:1px solid #a448314a;border-radius:5px;pointer-events:none}
+.route{padding:0 5%}.route b{font-size:clamp(23px,7vw,34px);margin:3px 0}.route small{font: bold 10px "Microsoft Yahei",sans-serif;display:flex;justify-content:space-between;align-items:center;letter-spacing:.12em}
+.route em{height:10px;margin:0;flex:1}
+.route i{display:flex;align-items:center;gap:3px}.route i:before,.route i:after{content:'';height:1px;width:clamp(9px,3.4vw,22px);background:#b84629}
+.route svg{stroke-width:1.45}
+.serial{display:flex;align-items:center;gap:8px;font:10px monospace;letter-spacing:.08em}
+.stub{border-left:1px dashed #842c27;background:linear-gradient(110deg,#de5a39,#b3362a);font:600 16px/1.9 "STKaiti","KaiTi",serif;letter-spacing:.08em;align-items:center;justify-items:center}
+.stub small{font:9px Georgia;letter-spacing:.15em}.stub svg{width:27px;height:20px}
+#timer{font:11px "Microsoft Yahei",sans-serif;letter-spacing:.16em;color:#fae1b9;margin-top:2.4vh}#clock{font:14px Georgia;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+#cats{animation:peek 8s infinite}
+@keyframes peek{0%,40%,60%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.blink{transform-origin:78px 169px;animation:blink 5s infinite}
+@keyframes blink{0%,76%,81%,100%{transform:scaleY(1)}78%{transform:scaleY(.05)}}
+#lightbulbs{animation:pulse 2.4s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+.go #cab{pointer-events:none}
+article{box-shadow:0 14px 70px #0207169c;background:linear-gradient(115deg,#ffebbb,#fff3d9 50%,#ffdfaf);border:1px solid #fee2b7;outline:1px solid #bd72559c;outline-offset:-7px}
+article:after{content:'✦';position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:0 7px;background:#ffebc8;color:#b44229}
+nav button{box-shadow:0 6px 14px #02071a66}
+#again{font-size:21px}
+@media(max-width:360px){.stub{font-size:14px}.serial{font-size:8px}nav button{padding:10px}}
+@media(min-aspect-ratio:6/5){#rail{top:39%}#car{width:40vh}main{top:19%}#start{height:14vh;min-height:90px}h1{font-size:11.4vh}}
+@media(max-height:550px) and (orientation:landscape){#rail{top:29%}#car{width:52vh}main{top:29%}#start{height:83px;min-height:0;width:320px}.route b{font-size:22px}.route small{font-size:9px}footer{bottom:2vh}.go main{top:34%}}
+</style><style>
+#start:after{content:'已检票';position:absolute;left:43%;top:12%;width:2.9em;height:2.9em;display:grid;place-items:center;transform:rotate(-19deg);color:#b62618;background:#fff3d6c9;border:4px double currentColor;border-radius:50%;font:bold 20px KaiTi,serif;opacity:0}
+#start.punched{pointer-events:none;animation:depart .88s both}
+#start.punched:after{animation:seal .32s both}
+@keyframes seal{from{opacity:0;transform:rotate(-22deg) scale(2.7)}65%{opacity:1;transform:rotate(-19deg) scale(.87)}to{opacity:1;transform:rotate(-19deg)}}
+@keyframes depart{0%,51%{transform:rotate(-1.4deg)}100%{transform:translateY(170%) rotate(10deg);opacity:0}}
+.go main{text-shadow:0 2px 8px #07102b,0 2px 10px #07102b}
+.go main:before{content:"";position:absolute;inset:-55% 0;background:radial-gradient(ellipse at center,#08152a88,transparent 69%);z-index:-1}
+.go .sub{letter-spacing:.08em}
+@media(max-width:380px){.go .sub{font-size:12px}}
+</style><canvas id="sky"></canvas>
+<div id="rail"><div id="car">
+<svg id="cab" viewBox="0 0 320 302" stroke="#151d32" stroke-width="3">
+<defs>
+<linearGradient id="red" x2=".13" y2="1"><stop stop-color="#ff9457"/><stop offset=".68" stop-color="#e74528"/><stop offset=".87" stop-color="#c32b21"/><stop offset="1" stop-color="#741c29"/></linearGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#d56932"/><stop offset="1" stop-color="#fff6c4"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffffcb"/><stop offset="1" stop-color="#ffb121" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="rotate(-9 160 5)" fill="#48516a"><rect x="112" y="2" width="96" height="13" rx="5"/><circle cx="123" cy="6" r="7"/><circle cx="197" cy="6" r="7"/></g>
+<path d="M165 7L187 42L157 84H138L171 42L153 9Z" fill="#334059"/>
+<path d="M160 10L179 42L150 81" stroke="#f2975b"/>
+<path d="M108 83L115 70H183L194 83" fill="#26344b"/>
+<path d="M29 104L211 83L282 110Q304 177 280 245L212 276L47 263Q10 211 29 104Z" fill="url(#red)"/>
+<path d="M211 86L282 110Q304 177 280 245L212 276Q234 180 211 86" fill="#8c2527"/>
+<path d="M26 111L212 92L290 117L285 102L204 77L33 90Z" fill="#c23726"/>
+<path d="M18 102Q20 84 39 84L196 71Q211 67 222 76L283 96Q298 100 294 111L217 90Q205 94 199 87L68 100Q55 111 45 102L25 107Q17 109 18 102" fill="#ebf4e8"/>
+<path d="M41 120L194 105Q204 104 205 116Q213 156 206 192L36 194Q31 162 36 128Z" fill="url(#light)" stroke-width="6"/>
+<path d="M231 112L273 125Q283 151 278 192H237Z" fill="url(#light)" stroke-width="5"/>
+<path d="M251 119L256 193" stroke-width="6"/>
+<path d="M42 122L75 118L35 169Z M181 109L202 109L132 194H107Z" fill="#fffbd9" opacity=".48" stroke="none"/>
+<g fill="url(#lamp)" stroke="none"><circle cx="111" cy="126" r="54"/><circle cx="243" cy="150" r="30"/></g><g id="cats">
+<path d="M50 196Q34 175 49 156L49 133L69 146Q78 143 91 146L106 132L108 158Q123 181 103 196" fill="#182337"/>
+<g class="blink"><ellipse cx="66" cy="169" rx="5" ry="7" fill="#ffdc76" stroke="none"/><ellipse cx="92" cy="169" rx="5" ry="7" fill="#ffdc76" stroke="none"/>
+<path d="M66 166v6M92 166v6" stroke-width="2"/><path d="M65 166h1M91 166h1" stroke="white"/></g><path d="M76 176L79 179L82 176" stroke="#febea4"/>
+<path d="M132 194Q117 171 132 150L134 130L151 143L170 142L187 126L188 151Q204 173 185 194" fill="#fff3d4"/>
+<path d="M133 152L136 134L151 145Q149 158 133 152M169 143L185 130L186 151Q172 162 169 143" fill="#f39137" stroke="none"/>
+<path d="M141 166q5 -7 10 0M170 166q5 -7 10 0M155 174q3 5 6 0q3 5 6 0"/>
+<path d="M135 173h6m39 0h6" stroke="#fb9375" stroke-width="4"/>
+<path d="M58 154L65 137L92 118L88 148Z" fill="#d53825"/><path d="M58 154Q70 145 89 148" stroke="#fff1d2" stroke-width="7"/>
+<circle cx="93" cy="118" r="6" fill="#fff6cf" stroke-width="1"/>
+</g>
+<g stroke="none" fill="#fffbe0" opacity=".21"><path d="M39 125L70 120L35 171ZM176 109L197 108L140 192H120ZM200 122L202 136L166 191H154ZM233 116L247 122L236 153Z"/></g>
+<path d="M31 116L201 100M39 213L211 214M49 248L210 258" stroke="#ffad64" stroke-width="1.6"/>
+<path d="M231 207L227 258M278 205L274 240" stroke="#5c1c26" stroke-width="2"/>
+<path d="M24 194L222 191H291L290 206L221 210L26 209Z" fill="#ffda97"/>
+<g fill="#182337"><ellipse cx="59" cy="195" rx="10" ry="7"/><ellipse cx="101" cy="195" rx="10" ry="7"/></g>
+<g fill="#fff3d4"><ellipse cx="138" cy="193" rx="10" ry="7"/><ellipse cx="181" cy="193" rx="10" ry="7"/></g>
+<path d="M42 254L211 266L284 237" stroke-width="6"/>
+<g fill="#ffeaad"><circle cx="57" cy="230" r="10"/><circle cx="189" cy="232" r="10"/></g>
+<g id="lightbulbs" fill="url(#lamp)" stroke="none"><circle cx="57" cy="230" r="38"/><circle cx="189" cy="232" r="38"/></g>
+<text x="123" y="241" fill="#fff0c8" font-size="28" font-family="Georgia" font-weight="bold" text-anchor="middle" stroke="none">2027</text>
+<path d="M245 219l29 -4m-29 11l28 -4m-29 11l28 -4" stroke-width="4"/>
+<g stroke="none" fill="#ffd492"><circle cx="39" cy="113" r="2"/><circle cx="204" cy="97" r="2"/><circle cx="204" cy="221" r="2"/><circle cx="43" cy="220" r="2"/></g>
+<path d="M44 100Q120 122 206 87" fill="none" stroke="#653436" stroke-width="1.5"/>
+<g stroke="none"><circle cx="54" cy="103" r="13" fill="url(#lamp)"/><circle cx="54" cy="103" r="2.6" fill="#fff9c4"/><circle cx="73" cy="106" r="13" fill="url(#lamp)"/><circle cx="73" cy="106" r="2.6" fill="#fff9c4"/><circle cx="92" cy="108" r="13" fill="url(#lamp)"/><circle cx="92" cy="108" r="2.6" fill="#fff9c4"/><circle cx="111" cy="109" r="13" fill="url(#lamp)"/><circle cx="111" cy="109" r="2.6" fill="#fff9c4"/><circle cx="130" cy="108" r="13" fill="url(#lamp)"/><circle cx="130" cy="108" r="2.6" fill="#fff9c4"/><circle cx="149" cy="105" r="13" fill="url(#lamp)"/><circle cx="149" cy="105" r="2.6" fill="#fff9c4"/><circle cx="168" cy="101" r="13" fill="url(#lamp)"/><circle cx="168" cy="101" r="2.6" fill="#fff9c4"/><circle cx="187" cy="95" r="13" fill="url(#lamp)"/><circle cx="187" cy="95" r="2.6" fill="#fff9c4"/></g></svg></div></div>
+<header><button id="dev" aria-label="山顶线，查看行车日志"><svg viewBox="0 0 32 32" style="width:26px;height:26px" id="logo"></svg>山顶线　/　№ 1231</button><div class="tools"><button id="music" aria-label="开启声音"></button></div></header>
+<main id="hero"><div class="year">MIDNIGHT EXPRESS</div><h1>零点缆车</h1><div class="sub" id="subtitle">快上来，靠窗的位置给你留了。</div></main>
+<footer id="foot"><button id="start"><div class="route"><small>好友专座 <span>单程　01A</span></small><b>2026 <i><svg viewBox="0 0 24 24"><path d="M1 5L23 2M10 4l3 2-2 3M5 10l14-1q4 5 1 11L5 21Q2 16 5 10ZM4 16h17M12 10v6"/></svg></i> 2027</b><div class="serial"><em></em>№ 0x07EB</div></div><div class="stub"><svg viewBox="0 0 32 24"><path d="M1 21L11 6L16 13L23 2L31 21ZM8 11l3 1 2-2M18 10l5 1 3-4M5 4h4M7 2v4"/></svg>检票上车<small>BOARD ↗</small></div></button><div id="timer">距零点　<span id="clock"></span></div>
+<div id="menu" hidden><small id="tip">轻点夜空，放一朵烟花</small><nav><button data-page="letter">拆封信</button><button data-page="wish">许个愿</button><button data-page="luck">抽张签</button><button id="pass">纪念票</button><button id="again" aria-label="重播烟花">↻</button></nav></div></footer>
+<div id="chat" hidden></div><style>
+#cab{pointer-events:auto;cursor:pointer}#chat{position:fixed;top:35%;left:50%;transform:translateX(-50%) rotate(3deg);padding:12px 16px;background:#fff1d1;color:#171e31;border-radius:12px;font-size:14px;white-space:nowrap;pointer-events:none}
+#chat:after{content:"";position:absolute;bottom:-10px;left:48%;border:6px solid transparent;border-top-color:#fff1d1}
+</style>
+<style>
+.tools{display:flex;align-items:center;gap:9px}
+#dev{padding:0;letter-spacing:.12em;font:inherit;color:inherit}
+#dev::after{content:"⌄";opacity:.7}
+#shell{border:1px solid #f2cf9166;padding:0;background:#0a192f;color:#ffebcc;width:min(92vw,430px);border-radius:15px;box-shadow:0 22px 60px #0009}
+#shell::backdrop{background:#020d22aa;backdrop-filter:blur(4px)}
+#shell form{padding:17px;display:flex;gap:8px;align-items:center;border-top:1px solid #ffffff19}
+#shell input{min-width:0;flex:1;border:0;background:transparent;color:#fff1ca;font:16px monospace;padding:6px;margin:0}
+#shell input::placeholder{color:#acb5c9}
+#shell button{font:13px monospace;border:1px solid #ffdf9d55;color:#ffdfa5;border-radius:8px;padding:8px;letter-spacing:0}
+#shell .bar{background:#132b44;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font:13px monospace}
+#shell #quit{border:0;font:22px/1 sans-serif;padding:3px 5px}
+#log{height:min(30dvh,225px);overflow:auto;padding:15px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 Consolas,monospace;user-select:text}
+#log b,#shell label{color:#99e8ca}
+#keys{display:flex;flex-wrap:wrap;padding:0 16px 14px;gap:6px}
+#keys button:hover,#shell form button{color:#12243e;background:#ffdfac}
+@media(max-height:660px){#card p{margin:10px auto 15px;line-height:1.75}.ps{margin:0 0 14px}}
+@media(max-width:355px){header{padding-inline:12px}.tools{gap:5px}#dev{padding:0 8px}}
+</style>
+
+<dialog id="shell" aria-label="行车日志">
+<div class="bar">01A　~/midnight　·　行车日志<button id="quit" aria-label="关闭终端">×</button></div>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="keys"><button>help</button><button>git log</button><button>cat</button><button>run</button><button>1024</button></div>
+<form id="promptForm"><label for="cmd">$</label><input id="cmd" maxlength="45" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="输入命令或点上方按钮"><button>执行 ↵</button></form>
+</dialog>
+<style>
+#voyage{position:fixed;inset:0;z-index:2;pointer-events:none;text-align:center;background:linear-gradient(#010c2100 55%,#051027a8)}
+#travel{position:absolute;top:11%;left:50%;transform:translateX(-50%);width:min(94vw,460px);text-shadow:0 2px 7px #09132e}
+#travel h2{color:#fff0c9;font-size:clamp(26px,4.6vh,42px);margin:10px 0}
+#travel p{margin:0;font-size:14px;line-height:1.7}
+#stops{color:#b6bfd7;font:12px monospace;letter-spacing:.08em;display:flex;justify-content:center;align-items:center;gap:9px}
+#stops i{width:28px;border-top:1px dashed #fff6}
+#stops b{color:#ffd286}
+#choice{position:absolute;bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,445px);display:grid;gap:9px;justify-items:center}
+#choice>button:not(.primary){padding:8px 14px;color:#ffe8c1;font-size:13px;text-shadow:0 2px 4px #010722}
+#choice .primary{background:#ffe3ac;color:#5c231a;font-weight:bold;width:80%;max-width:290px}
+#rows{display:flex;gap:10px;width:100%}
+#rows button{padding:13px 4px;flex:1;flex-direction:column;gap:6px;background:linear-gradient(130deg,#fff1d2,#ffdfae);color:#152a43;border:4px double #c88354;border-radius:10px;box-shadow:0 4px 20px #03102877;font-weight:bold}
+#rows button small{font-size:11px;color:#903d2c;letter-spacing:.02em;font-weight:400}
+#rows svg{width:40px;height:28px;color:#b83c26;stroke-width:1.3}
+#rows button.selected{background:#a93522;color:#fff3cc;border-color:#ffe0a8}
+#rows .selected small,#rows .selected svg{color:#fff1cc}
+.riding #rail{transition:top 1.2s;top:33%}
+.riding #car{width:min(61vw,35vh);left:46%;transition:width 1s,left 1s}
+.riding #cab{pointer-events:none}
+.tracing #rail{opacity:0;transition:opacity .7s}
+#map{width:min(85vw,45vh);aspect-ratio:1;position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(#091832da,#0a153483 57%,transparent 73%);animation:appear .6s}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+#map button{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;color:#fff5cc;font:31px Georgia;text-shadow:0 0 8px #ffbf52,0 0 19px #ffbc52}
+#map button:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #fff6}
+#map .lit{color:#ffd36e;text-shadow:0 0 7px #ff9800,0 0 16px #ffba00;pointer-events:none}
+#map .lit:before{border:0}
+#status{font-size:14px;line-height:1.7;background:#071632d9;border:1px solid #ffde9944;border-radius:12px;padding:10px 17px;letter-spacing:.05em}
+#status:empty{display:none}
+#ticketPic{display:block;width:100%;border-radius:6px;user-select:auto}
+article.pass:after{display:none}article.pass{padding:14px 14px 19px;width:min(94vw,46vh,390px)}
+.pass #close{background:#09142c99;color:white;border-radius:50%;top:19px;right:19px}
+.pass .primary{margin:10px 0;height:40px;padding:0 14px;font-size:14px}
+.pass #redo{color:#882e22;font-size:13px;padding:8px}
+.pass small{color:#6b422c;display:block;letter-spacing:.03em;font-size:11px}
+#menu nav{gap:6px;flex-wrap:wrap}
+#menu nav button{padding:11px clamp(6px,2vw,16px);letter-spacing:.04em}
+#menu #again{font-size:17px}
+#menu #pass{background:#b9412a;color:#fff0cc}
+@media(max-height:690px){#travel{top:12%}#travel h2{margin:5px 0}#rows button{padding:7px 3px}#choice{gap:4px;bottom:2vh}#choice .primary{height:40px}#map{top:48%;width:min(82vw,43vh)}#status{padding:6px 10px;font-size:13px}}
+@media(max-height:510px) and (orientation:landscape){#travel{left:26%;top:27%;width:48vw}#choice{left:75%;bottom:8%;width:46vw}#map{left:26%;top:68%;width:52vh}.riding #car{left:40%;width:36vh}.riding #rail{top:58%}article.pass{width:min(80vw,320px)}#voyage{pointer-events:auto}#travel h2{font-size:22px}#travel p{font-size:12px}#stops{font-size:10px}#travel{top:18%}}
+</style>
+<style>
+#rift{position:fixed;inset:0;z-index:4;overflow:auto;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#28416a44,#03091cef 88%);backdrop-filter:blur(4px);animation:appear .55s;text-align:center;color:#fff0ce}
+#rift>div{width:min(88vw,440px,57vh);padding:18px 0}
+#rift time{font:italic clamp(40px,8vh,74px) Georgia;letter-spacing:.05em;text-shadow:0 0 26px #ffdeae66}
+#rift time b{font-weight:normal;color:#ffb080;animation:pulse 1s infinite alternate}
+#rift small{display:block;letter-spacing:.21em;color:#ffcca0}
+#rift p{margin:8px auto 16px;font-size:14px;line-height:1.7;min-height:3.4em}
+#pane{position:relative;border:6px solid #182338;border-radius:25% 25% 17% 17% / 19% 19% 13% 13%;overflow:hidden;aspect-ratio:1.16;background:linear-gradient(#101e3cec,#284879b3);box-shadow:0 0 0 2px #b18861,0 0 0 7px #19253b,0 10px 35px #01091a99,inset 0 0 28px #0009;margin:8px auto 24px}
+#pane canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .65s}
+#future{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:11px;background:radial-gradient(#53719b66,transparent)}
+#future strong{font:clamp(16px,2.65vh,22px)/1.7 STKaiti,KaiTi,serif;letter-spacing:.05em}
+#future small{font:11px monospace;letter-spacing:.12em}
+#pawcat{width:30%;height:auto;stroke:#101d35;stroke-width:3;fill:#fff1cc}
+#rift button{color:#ffe8bf;font-size:13px;min-height:44px;padding:0 12px}
+#rift .primary{background:#ffe2aa;color:#562416;font-size:15px;padding:0 19px;height:46px}
+#rift button:disabled{opacity:.5;cursor:default}
+#rift #skipRift{display:block;margin:4px auto 0;font-size:12px;opacity:.86}
+#hintInk{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#dfedffab;font-size:14px;letter-spacing:.12em}
+@media(max-height:510px){#rift>div{width:min(86vw,330px)}#future strong{font-size:16px}}
+#card p{font-size:clamp(13px,3.65vw,15px);line-height:1.8;margin:14px auto 20px}
+@media(max-height:680px){article:not(.pass){padding:26px 10px 20px}#card p{line-height:1.65;margin:10px auto 14px}}
+</style>
+<div id="rift" hidden role="dialog" aria-modal="true" aria-label="多出来的一秒">
+<div>
+<small id="riftLabel">山顶线　/　多出来的一秒</small>
+<time>23:59:<b>60</b></time>
+<p id="cue"></p>
+<div id="pane">
+<div id="future">
+<svg viewBox="0 0 120 76" id="pawcat">
+<path d="M18 65Q10 55 19 35L19 6Q20 2 38 19Q57 12 77 19L96 5Q99 3 99 35Q110 64 88 66Z"/>
+<path d="M21 12L34 23L21 30ZM81 22L96 11L95 30Z" fill="#f29e68" stroke="none"/>
+<path d="M31 40q5-9 11 0m33 0q5-9 11 0M53 46q3 6 6 0q3 6 6 0" fill="none"/>
+<path d="M27 47h8m46 0h8" stroke="#f4a089" stroke-width="5"/>
+<path d="M6 65H114"/><ellipse cx="41" cy="64" rx="12" ry="8"/><ellipse cx="79" cy="64" rx="12" ry="8"/>
+</svg>
+<strong id="message"></strong><small>来自 2027 年的你　✦　猫爪代签</small>
+</div>
+<div id="hintInk" hidden>在这里画一笔</div>
+<canvas id="mist" width="696" height="600" aria-label="擦开水雾，或使用下方按钮"></canvas>
+</div>
+<button id="clearFog">请猫帮忙擦</button><button class="primary" id="sendInk" hidden>留个回信</button>
+<button id="skipRift">继续去山顶 →</button>
+</div></div>
+<div id="voyage" hidden>
+<div id="travel"><div id="stops"></div><h2 id="headline"></h2><p id="dialogue"></p></div>
+<div id="map" hidden></div>
+<div id="choice"><div id="status" aria-live="polite"></div><div id="rows"></div><button class="primary" id="advance">下一站</button><button id="express">直达山顶看烟花 →</button></div>
+</div>
+<section hidden id="modal"><article><button id="close" aria-label="关闭">×</button><div id="card"></div></article></section>
+<script>
+const $=id=>document.getElementById(id),c=$('sky'),g=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),R=Math.random,T=2*Math.PI
+for(let j=0;j<16;j++)$('logo').innerHTML+='<path transform="rotate('+j*22.5+' 16 16)" d="M16 11V'+(j%2?6:2)+' M16 15v1"/>'
+let W,H,S,D,Y,flowers=[],rockets=[],playing=false,showing=false,next=0,muted=true,ac,beat=0
+function glow(ctx,x,y,r,color,a=1){
+let grad=ctx.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,color.slice(0,7)+'00');ctx.globalAlpha=a;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.globalAlpha=1}
+const landSeed=Math.floor(R()*2147483647)
+function resize(){
+W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,2,Math.sqrt(3600000/(W*H)));S=Math.min(W,H);Y=H*.795
+for(let ctx of [b,g]){ctx.canvas.width=W*D;ctx.canvas.height=H*D;ctx.scale(D,D)}
+let seed=landSeed,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+let grad=b.createLinearGradient(0,0,0,H)
+;['#060f29','#102650','#315891','#b27d95','#ffbd8b','#355687','#091935'].forEach((v,i)=>grad.addColorStop([0,.26,.425,.52,.59,.74,1][i],v));b.fillStyle=grad;b.fillRect(0,0,W,H)
+function poly(col,...a){b.fillStyle=col;b.beginPath();for(let j=0;j<a.length;j+=2)b.lineTo(a[j],a[j+1]);b.closePath();b.fill()}
+for(let i=0;i<W*H/800;i++){
+ let x=rand()*W,y=rand()*H*.55,r=.22+rand()**5*1.1
+ b.fillStyle='#fff3ce';b.globalAlpha=rand()*.8+.2;b.beginPath();b.arc(x,y,r,0,T);b.fill();b.globalAlpha=1
+ if(r>1.23){glow(b,x,y,10,'#ffcf8b',.52);poly('#ffedbb',x,y-5,x+1,y-1,x+4,y,x+1,y+1,x,y+5,x-1,y+1,x-4,y,x-1,y-1)}
+}
+for(let i=0;i<50;i++){
+ let x=rand()*W,y=(.46+rand()*.13)*H
+ b.save();b.translate(x,y);b.scale(1,.055);glow(b,0,0,rand()*S*.48,'#ffdbba',.27);b.restore()
+}
+for(let l=0;l<2;l++){
+ let x=-S*.2,base=H*(.65+l*.068)
+ while(x<W+S*.2){
+ let w=S*(.19+rand()*.22),y=base-S*(.12+rand()*.16),u=x+w*.75
+ let chain=[x,base,u-w*.44,y+(base-y)*.6,u-w*.3,y+(base-y)*.49,u-w*.26,y+(base-y)*.51,u,y,u+w*.19,y+(base-y)*.31,u+w*.25,y+(base-y)*.29,x+1.7*w,base]
+ poly(l?'#384f7a':'#786888',...chain,x+w*1.7,H,x,H)
+ poly(l?'#9aa6bf':'#c2a1ad',...chain.slice(0,10),u-.09*w,y+25,u-.05*w,y+20,u-.3*w,y+(base-y)*.75,x,base)
+ poly(l?'#ffe0c4':'#ffe5d4',...chain.slice(4,10),u-.12*w,y+(base-y)*.36,u-.1*w,y+(base-y)*.21,u-.34*w,y+(base-y)*.61)
+ poly('#dcd9f199',u,y,u+w*.19,y+(base-y)*.31,u+w*.25,y+(base-y)*.29,u+w*.48,y+(base-y)*.5,u+w*.18,y+(base-y)*.38,u+w*.2,y+(base-y)*.55)
+ x+=w*(.68+rand()*.6)
+ }}
+function pine(x,y,h,col,snow){
+ b.fillStyle=col;b.fillRect(x-h*.02,y-h,h*.04,h)
+ for(let i=0;i<7;i++){let z=y-h+i*h*.115,w=h*(.04+i*.021)*(1+rand()*.3)
+ poly(col,x,z,x-w,z+h*.3,x,z+h*.254,x+w,z+h*.3)
+ if(snow)poly(snow,x,z,x-w*.81,z+h*.233,x-w*.17,z+h*.165,x+w*.1,z+h*.19,x+w*.28,z+h*.14)}
+}
+function cabin(x,y,w){
+ let h=w*.68
+ glow(b,x,y,w*2,'#ffc184',.38)
+ b.fillStyle='#352e49';b.fillRect(x-w*.5,y-h,w,h)
+ poly('#714346',x-w*.56,y-h,x-w*.16,y-h*1.66,x+w*.3,y-h*1.66,x+w*.58,y-h)
+ poly('#d6e0eb',x-w*.65,y-h,x-w*.2,y-h*1.76,x+w*.32,y-h*1.76,x+w*.62,y-h,x+w*.09,y-h,x-w*.2,y-h*1.51,x-w*.47,y-h)
+ for(let i=0;i<3;i++){let u=x+(i-1)*w*.31;glow(b,u,y-h*.5,w*.5,'#ff872f',.89);b.fillStyle='#ffe6a0';b.fillRect(u-w*.08,y-h*.72,w*.16,h*.46)}
+}
+for(let k=0;k<5;k++){
+ let ground=x=>H*(.697+k*.068-(.12+k*.014)*Math.pow(Math.abs(x/W-.5)*2,1.4)+.017*Math.sin(x/S*8+k*4)+.006*Math.cos(x/S*24+k))
+ let col=['#435d83','#233f63','#345379','#112e51','#071830'][k]
+ b.fillStyle=col;for(let x=0;x<W;x++)b.fillRect(x,ground(x),1.35,H)
+ for(let x=0;x<W;x+=1+rand()*S*.012){
+ let y=ground(x),h=S*(.008+rand()*.044)*(1+k*.35)
+ if(k!==2)pine(x,y+4,h,col,k===3?'#59789b':null)
+ }
+ if(k===1){
+ for(let i=0;i<115;i++){let x=W*rand(),y=ground(x)+rand()*S*.13;glow(b,x,y,5,'#ff963a',.7);b.fillStyle='#ffde94';b.fillRect(x,y,1.65,1.3)}
+ for(let j=0;j<3;j++)for(let x=rand()*18;x<W;x+=S*(.048+rand()*.09))cabin(x,ground(x)+S*(.024+j*.038),S*(.014+rand()*.031))
+ }
+ if(k===2){
+ for(let i=0;i<165;i++){let v=i/165,y=H*(.714+.19*v),x=W*.5+S*(.085+v*.09)*Math.sin(v*10)
+ b.fillStyle='#acb9cc';b.fillRect(x,y,2+v*17,H*.002)
+ if(i%6===0){glow(b,x,y,7+v*10,'#ffae54',.63);b.fillStyle='#fff5c9';b.fillRect(x,y,2,2)}}
+ }
+}
+for(let side of [0,1])for(let i=0;i<8;i++)pine(Math.abs(side*W-S*rand()*.2),H*.96,S*(.17+.22*rand()),'#07142d','#274368')
+for(let i=0;i<W*H*.14;i++){b.fillStyle=rand()<.5?'#fff7e014':'#00041b1a';b.fillRect(rand()*W,rand()*H,1,1)}
+}
+resize();onresize=resize
+const colors=['#ffba57','#bf96ff','#ff838e','#77ccff','#ffd386']
+
+const styles=['willow','peony','rings','star','palm','saturn','crackle','chrysanthemum']
+let bag=[],lastStyle=''
+function choose(){
+ if(!bag.length){
+ bag=styles.slice()
+ for(let i=bag.length-1;i>0;i--){let j=Math.floor(R()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ if(bag.at(-1)===lastStyle)bag.reverse()
+ }
+ return lastStyle=bag.pop()
+}
+function burst(x,y,r,col,age=0,style=choose()){
+ const pts=[],rot=R()*T,accent=col===colors[0]||col===colors[4]?'#ff938e':'#ffcf77'
+ function dot(a,d,c,life,delay=0,bx=0,by=0,stretch=1,tilt=0){
+ let u=Math.cos(a)*d,v=Math.sin(a)*d*stretch
+ pts.push([r*(u*Math.cos(tilt)-v*Math.sin(tilt)),r*(u*Math.sin(tilt)+v*Math.cos(tilt)),life,R()*T,c,delay,bx*r,by*r])}
+ if(style==='drawing'&&trip.ink){
+ trip.ink.forEach(([u,v],i)=>dot(Math.atan2(v,u),Math.hypot(u,v),i%7===0?'#ff8c6d':'#ffd171',2.15+R()*.2,i/1200))
+ }else if(style==='pixel'){
+ const face=['10000000001','11000000011','10111111101','10000000001','10100000101','10100100101','10001010001','01000000010','00111111100']
+ face.forEach((row,j)=>[...row].forEach((bit,i)=>{
+ if(bit==='0')return
+ for(let k=0;k<4;k++){
+ let a=(i-5+(k%2-.5)*.38)*.176,b=(j-4+(Math.floor(k/2)-.5)*.38)*.176
+ dot(Math.atan2(b,a),Math.hypot(a,b),j===5&&i===5?'#ff829f':col,2.12+R()*.15)}
+ }))
+ }else if(style==='star'){
+ for(let i=0;i<120;i++){
+ let k=Math.floor(i/12),a=k*T/10-Math.PI/2,b=a+T/10,d=k%2?.46:1,e=1.46-d,f=i%12/12
+ let u=Math.cos(a)*d*(1-f)+Math.cos(b)*e*f,v=Math.sin(a)*d*(1-f)+Math.sin(b)*e*f
+ dot(Math.atan2(v,u),Math.hypot(u,v),i%3?col:accent,1.48+R()*.35)}
+ }else if(style==='rings'||style==='saturn'){
+ for(let i=0;i<96;i++)dot(i*T/96,1,col,1.45+R()*.4,0,0,0,style==='saturn'?.26:1,style==='saturn'?-.42:0)
+ for(let i=0;i<56;i++)dot(i*T/56,style==='saturn'?.38*Math.sqrt(R()):.54,accent,1.25+R()*.35,.14)
+ }else if(style==='crackle'){
+ for(let j=0;j<10;j++){
+ let a=j*T/10+rot,d=.55+R()*.27
+ dot(a,d,col,.95)
+ for(let i=0;i<15;i++)dot(i*T/15,.12+R()*.14,i%3?col:'#ffefad',.55+R()*.44,.53+j*.033,d*Math.cos(a)*.91,d*Math.sin(a)*.91)}
+ }else if(style==='palm'){
+ for(let j=0;j<10;j++)for(let i=0;i<14;i++)dot(j*T/10+rot+(R()-.5)*.044,.55+i*.039,i%4?'#feb34f':col,1.42+R()*.45,i*.007)
+ }else if(style==='chrysanthemum'){
+ for(let j=0;j<3;j++)for(let i=0;i<58;i++)dot(i*T/58+rot+j*.05,1-j*.26,j===1?accent:col,1.35+R()*.4,j*.17)
+ }else{
+ for(let i=0;i<140;i++)dot(i*2.39996,Math.sqrt(1-R()**2)*(.83+R()*.24),style==='willow'?(i%4?'#ffbe51':'#ffec9c'):col,(style==='willow'?1.45:.94)+R()*.88)
+ }
+ flowers.push({x,y,r,col,pts,style,t:performance.now()-age});if(flowers.length>16)flowers.shift()
+ if(!age)sound(0)}
+function launch(x,y,r,col,style=choose()){rockets.push({x,y,r,col,style,t:performance.now(),dx:(R()-.5)*S*.16});if(rockets.length>14)rockets.shift()}
+function line(x,y,u,v,color,width,a){g.globalAlpha=a;g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+let previousFrame=0
+function frame(now){
+if(now-previousFrame<15){requestAnimationFrame(frame);return}
+previousFrame=now
+g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(bg,0,0,W,H);g.globalCompositeOperation='lighter'
+skyExtra(g,W,H,now,trip.route)
+if(stage<0&&now>next){let side=R()<.5?.18:.82;launch(W*(playing&&stage<0?R()*.8+.1:side+R()*.11-.055),H*(playing&&stage<0?.15+R()*.36:.39+R()*.06),S*(.13+R()*(playing?.18:.1)),colors[Math.floor(R()*5)]);next=now+(showing?310:stage>=0?2800:playing?1050:1420)}
+rockets=rockets.filter(o=>{let t=(now-o.t)/820;if(t>=1){burst(o.x,o.y,o.r,o.col,0,o.style);return false}
+let y=o.y+(Y-o.y)*(1-t)**1.6,x=o.x+o.dx*(1-t)
+for(let j=0;j<24;j++){let u=t-j*.006;if(u<0)break;let yy=o.y+(Y-o.y)*(1-u)**1.6;line(o.x+o.dx*(1-u)+R()*2,yy,o.x+o.dx*(1-u),yy+3,o.col,1.5,1-j/24)}
+glow(g,x,y,9,'#ffde90');return true})
+flowers=flowers.filter(o=>{
+let t=(now-o.t)/1000;if(t>2.45)return false
+
+let {x,y,r,col,style}=o,shape=['drawing','pixel','rings','star','saturn'].includes(style),cascade=style==='willow'||style==='palm'
+let speed=shape?5.3:style==='crackle'?4.4:2.9,gravity=style==='drawing'?.009:shape?.042:cascade?.29:.115,trail=shape?.075:cascade?.57:.33
+glow(g,x,y,r*1.25,col,.24*Math.exp(-t*1.8));glow(g,x,y,r*.3,'#fff6d4',Math.max(0,1-t*3))
+for(let [dx,dy,life,phase,color,delay,bx,by] of o.pts){
+ let v=t-delay;if(v<0||v>=life)continue
+ let a=Math.min(1,(life-v)*2.1),u=Math.max(0,v-trail),p=1-Math.exp(-speed*v),q=1-Math.exp(-speed*u)
+ let X=x+bx+dx*p,Z=y+by+dy*p+r*v*v*gravity,U=x+bx+dx*q,V=y+by+dy*q+r*u*u*gravity
+ line(U,V,X,Z,color,shape?1.15:.82,a*.56)
+ g.fillStyle=color
+ if(!shape)for(let i=1;i<6;i++){g.globalAlpha=a*(1-i/6)*R();g.fillRect(X+(U-X)*i/6,Z+(V-Z)*i/6,1.25,1.4)}
+ let twinkle=.69+.31*Math.sin(v*19+phase)
+ g.globalAlpha=a*twinkle;g.fillRect(X-1.15,Z-1.15,2.3,2.3)
+ g.fillStyle='#fff5dc';g.fillRect(X-.6,Z-.6,1.2,1.2)
+ if(phase<(shape?2.8:1))glow(g,X,Z,5,color,a*twinkle*.79)}
+return true})
+for(let i=1;i<80;i++){g.globalAlpha=.28+i%4*.12;g.fillStyle='#fff7dd';g.beginPath();g.arc((i*157.82+now*.008)%W,(i*61.45+now*(.012+i%4*.005))%H,.5+i%5*.33,0,T);g.fill()}
+requestAnimationFrame(frame)}
+function opening(){burst(W*.17,H*(W<H?.395:.32),S*(W<H?.215:.275),colors[0],220,"willow");burst(W*.88,H*(W<H?.39:.37),S*.21,colors[1],45,"rings");burst(W*.79,H*.475,S*.11,colors[2],110,"peony")}
+opening();next=performance.now()+950;requestAnimationFrame(frame)
+function sound(hz){
+if(muted||!ac)return
+let gain=ac.createGain(),t=ac.currentTime,s
+if(hz){s=ac.createOscillator();s.frequency.value=hz;s.type='sine'}
+else{let buf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),a=buf.getChannelData(0),z=0;for(let i=0;i<a.length;i++)a[i]=z=z*.94+(R()-.5)*.1;s=ac.createBufferSource();s.buffer=buf}
+gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(hz?.045:.45,t+.024);gain.gain.exponentialRampToValueAtTime(.0001,t+(hz?3:.96));s.connect(gain).connect(ac.destination);s.start();s.stop(t+3.1)}
+function toggle(){
+try{ac??=new AudioContext();ac.resume();muted=!muted;if(!muted)sound(659)}catch{muted=true}
+icon()}
+function icon(){$('music').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4'+(muted?'M2 2l20 20':'')+'"/></svg>';$('music').classList.toggle('on',!muted);$('music').setAttribute('aria-label',muted?'开启声音':'静音')}
+const pick=xs=>xs[Math.floor(Math.random()*xs.length)]
+function shuffled(xs){let a=xs.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const openers=[
+'想了半天怎么跟你说新年快乐，<br>打了三行，删了两行。<br>最后写了一辆缆车。',
+'本来想发个红包。<br>发少了显得生分，发多了我心疼。<br>折中一下，给你包辆车。',
+'今年最想保留的习惯，<br>是刷到一条特别离谱的东西，<br>第一反应就想转发给你。',
+'看了看咱俩的聊天记录，<br>要是哪天手机内存不够，<br>我宁愿先删两个软件。',
+'本来打算零点准时给你发消息，<br>又怕手速输给群发的理发店。<br>所以提前在山顶占了个座。',
+'我查了怎么写一封感人的信。<br>第一条建议是「回忆往事」。<br>算了，有些事笑起来就写不下去。',
+'本着能用两句话说完的事，<br>绝不只做两小时的原则，<br>我给你写了这个网页。',
+'新年祝福的草稿存了好几版，<br>最后还是觉得，咱俩之间，<br>说点没用的最自在。',
+'别人跨年忙着倒数，<br>我在跟两只猫商量，<br>怎么把最好的位置留给你。',
+'如果这趟车让你多笑了一下，<br>那我熬夜调的那些小灯泡，<br>就算拿到年终奖了。']
+const middles=[
+'两只猫负责开车，万一半路停了，<br>我负责在旁边小声嘀咕，<br>「奇怪，在我电脑上明明能跑啊。」',
+'车票上没写返程时间。<br>难得有个不用赶的晚上，<br>想多坐一会儿就多坐一会儿。',
+'黑猫问，你有什么特别的？<br>我说，我发一张糊到看不清的图，<br>你也知道我在笑哪儿。',
+'这趟车有个小毛病，<br>一听见「下次约」就会自动追问，<br>「具体哪天？」',
+'车上的零食原本有两份。<br>白猫说它替你验过毒了。<br>两份都很安全。',
+'我给这趟车装了个过滤器，<br>「在吗」「有个小忙」「改一下」<br>今晚一律收不到。',
+'窗外那朵最大的烟花是给你的。<br>没看清是哪朵？<br>巧了，我每朵都这么跟它说的。',
+'司机说，随身行李限重五公斤。<br>我帮你问过了，<br>去年的烦心事可以直接丢在山下。']
+const endings=[
+'愿你钱够花，觉够睡，想去就去。<br>路过我这儿，记得空着肚子来。',
+'希望你喜欢的事刚好有空做，<br>想见的人也刚好在说「我有空」。',
+'祝你今年有很多次，<br>刚准备叹气，就发现事情解决了。',
+'愿你点的每一份「微辣」都诚实，<br>说的每一句「挺好的」也都是真的。',
+'祝你今年的快乐具体一点，<br>比如双休、晴天、有人等你吃饭。',
+'新的一年，愿你有说走就走的底气，<br>也有说不去就不去的自由。',
+'愿你忙完有好消息，闲时有人玩。<br>后半句我可以报名。',
+'祝你有好觉可睡，有好戏可看，<br>还有说到一半就一起笑起来的人。']
+const invites=[
+['找天一起吃个饭。','那我可不客气了','收到，我先去研究菜单。'],
+['今年也请多发点废话。','这我擅长','聊天窗口给你留着呢。'],
+['哪天一起出去走走？','走，算我一个','好，我带路。迷路也算散步。'],
+['见面那天，第一杯我请。','记账了啊','已存档，撤回无效。'],
+['最后，祝咱俩一直这么好笑。','成交','两位乘客已成功续费一年。']]
+const doors=['快上来，靠窗的位置给你留了。','票给你留好了，猫也在等你。','今晚不赶路，绕去山顶看烟花。','末班车还没走，就差你了。','送你一张票，去看今年最后的雪。']
+let cats=shuffled(['本车允许携带大量零食。','行李超重？把烦恼扔下去。','请勿投喂司机。除非是鱼。','别戳了，正在考驾照。','点左上角的山顶线，报暗号 1024。','本车不接受猫毛过敏以外的差评。','前方弯道，请扶好你的奶茶。','座位底下没有鱼，别找了。'])
+let story={}
+function roll(){
+ let old=story.start
+ story={code:Math.floor(Math.random()*0x1000000).toString(16).toUpperCase().padStart(6,'0'),start:pick(openers.filter(v=>v!==old)),mid:pick(middles),end:pick(endings),invite:pick(invites),
+ title:pick(['给靠窗的你','嘿，老朋友','写给 01A 座','趁烟花还没散','见字，先笑']),
+ after:pick(['新年加开一班，正好等到你。','新年第一趟，给你留了窗边。','新年好，你的车票还热乎。']),
+ future:[pick(['后来我们总算见上面了。<br>聊到店里打烊，<br>又在门口站了一个钟头。','后来那天看完晚霞，<br>我们又坐过了三站。<br>谁都没提醒谁。','后来我们拍了张合照。<br>两个人都闭着眼，<br>偏偏最喜欢这一张。','后来那顿饭真的约成了。<br>「随便吃点」这四个字，<br>最后点了满满一桌。']),pick(['后来那次说走就走的旅行，<br>我们真去了。<br>唯独忘了带充电器。','后来我们追了场流星雨。<br>只看到一颗。<br>还好许的愿不长。','后来我们去了海边。<br>日出没赶上，<br>早饭吃了两轮。','后来那趟旅行迷了路。<br>拐弯遇到一家小店，<br>好吃到又去了一次。'])],
+ wish:pick(['写下来，或在心里默念。','假如明年有一天完全归你……','留个小愿望，只有你知道。','如果今晚有一颗星星听你的呢？']),
+ receipt:pick(['愿望已送达，星星正在加班。','白猫已签收。没拆开，放心。','已交给流星，今晚顺风。','已装进夜空，只有你有钥匙。']),
+ guide:pick(['司机负责捂耳朵，你负责挑烟花。','今晚的夜空，借给你当画布。','最后一个弯了，挑个出场方式吧。']),
+ reaction:[pick(['黑猫偷偷把尾巴翘了起来。','黑猫把观景灯调暗了一格。','黑猫说这条路它闭着眼都……别！']),pick(['白猫把脸贴在了玻璃上。','白猫开始练习一秒许三个愿。','白猫把屋顶的天窗打开了。'])]}
+}
+roll()
+$('subtitle').textContent=pick(doors)
+
+let meow=0,pause
+$('cab').onclick=()=>{if(playing)return;let v=$('chat');v.hidden=false;v.textContent=cats[meow++%cats.length];clearTimeout(pause);pause=setTimeout(()=>v.hidden=true,2700)}
+icon();$('music').onclick=toggle
+setInterval(()=>{if(!muted&&!document.hidden){let n=[220,330,494,0,554,659,0,330,196,294,440,587,0,370,494,0,165,247,370,0,440,659,587,0,196,294,494,0,440,330,294,0][beat++%32];if(n)sound(n)}},530)
+let jobs=[],notice
+function tip(s){clearTimeout(notice);$('tip').textContent=s;notice=setTimeout(()=>$('tip').textContent='轻点夜空，放一朵烟花',4200)}
+let trip={route:-1,stars:0,pack:-1,letter:false,wish:false,fortune:''},stage=-1
+const routes=['北极光线','流星谷线'],packs=['金色垂柳','星环漫游','猫咪特供']
+const patterns=[['palm','willow','chrysanthemum','willow','palm'],['rings','saturn','star','saturn','rings'],['crackle','rings','pixel','rings','crackle']]
+const marks=[
+[[15,48],[27,24],[49,41],[72,21],[85,48],[50,75]],
+[[13,43],[34,31],[48,48],[69,41],[87,53],[78,74],[57,69]]
+]
+const icons=['M1 23 13 6l8 12 6-8 12 13H1ZM7 8Q17 -1 24 4T38 2M14 13l-2 4 4-1','M2 21 26 5M13 21 27 12M28 3l2 5 6 1-5 3 1 6-5-4-5 2 2-5-3-4 5 1Z','M4 22Q5 3 20 4Q35 3 36 22M12 24Q10 10 20 4Q30 10 28 24M20 4V26','M29 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M11 13C-20 36 56 7 29 9','M7 4 14 9Q20 7 26 9L33 4V18Q21 32 7 18ZM14 14v2M26 14v2M18 18l2 2 2-2']
+function skyExtra(ctx,w,h,t,route){
+ if(route<0)return
+ ctx.save();ctx.globalCompositeOperation='lighter'
+ if(route===0){
+ for(let i=0;i<132;i++){
+ let x=w*i/131,y=h*(.38+.065*Math.sin(i*.052+t*.0008)+.028*Math.sin(i*.13+t*.0012)),d=h*(.12+.1*Math.sin(i*.09+t*.001)**2)
+ let grad=ctx.createLinearGradient(x,y-d,x,y)
+ grad.addColorStop(0,'#8059ff00');grad.addColorStop(.58,'#57c5ca29');grad.addColorStop(.9,'#48ffd95a');grad.addColorStop(1,'#84ffc300')
+ ctx.fillStyle=grad;ctx.fillRect(x,y-d,w/131+.2,d)
+ }}else{
+ for(let j=0;j<7;j++){
+ let u=(t/2400+j*.319)%1,x=w*((j*.34)%1+.48-u*.89),y=h*(.07+.09*(j%4)+u*.25)
+ let grad=ctx.createLinearGradient(x,y,x+w*.21,y-h*.059)
+ grad.addColorStop(0,'#ffecab');grad.addColorStop(1,'#ffb4a000');ctx.globalAlpha=Math.sin(u*Math.PI)
+ ctx.strokeStyle=grad;ctx.lineWidth=w/450+1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w*.21,y-h*.059);ctx.stroke();glow(ctx,x,y,6,'#ffdaa1')
+ }}
+ ctx.restore()
+}
+function heading(n,title,line){
+ stage=n;$('headline').textContent=title;$('dialogue').innerHTML=line
+ $('stops').innerHTML=['选线','寻星','点火'].map((v,i)=>i===n?'<b>0'+(i+1)+' '+v+'</b>':(i<n?'✓ ':'')+v).join('<i></i>')
+ $('status').textContent='';$('rows').replaceChildren();$('map').hidden=n!==1;$('advance').hidden=true;$('express').hidden=false
+ document.body.classList.toggle('tracing',n===1)
+}
+function options(labels,notes,offset,choose){
+ labels.forEach((name,i)=>{
+ let btn=document.createElement('button')
+ btn.innerHTML='<svg viewBox="0 0 40 28"><path d="'+icons[offset+i]+'"/></svg>'+name+'<small>'+notes[i]+'</small>'
+ btn.onclick=()=>{sound([392,494,587][i]);for(let el of $('rows').children)el.classList.toggle('selected',el===btn);choose(i)}
+ $('rows').append(btn)
+ })
+}
+function advance(text,fn){$('advance').hidden=false;$('advance').textContent=text;$('advance').onclick=fn}
+function depart(){
+ if(playing)roll()
+ delete document.body.dataset.launched
+ flowers=[];rockets=[];next=performance.now()+1900
+ if(!ac)toggle()
+ if($('start').hidden){$('start').classList.remove('punched');void $('start').offsetWidth}
+ trip={route:-1,stars:0,pack:-1,letter:false,wish:false,fortune:''}
+ document.body.classList.remove('go');document.body.classList.add('riding')
+ $('hero').hidden=$('menu').hidden=$('timer').hidden=$('chat').hidden=true
+ $('voyage').hidden=false;$('start').classList.add('punched');$('start').disabled=true
+ setTimeout(()=>$('start').hidden=true,910);playing=true
+ heading(0,'今晚，走哪条路？',pick(['黑猫想追极光，白猫想追流星。<br>司机投票，一比一。你来定。','黑猫往左打，白猫往右拐。<br>方向盘交给你，救一下。','两位司机为风景吵了三站。<br>它们决定听乘客的。']))
+ options(routes,['绕过会发光的雪岭','去看一场流星雨'],0,i=>{
+ trip.route=i;$('status').textContent=story.reaction[i]
+ advance('沿'+routes[i]+'出发 →',starMap)
+ })
+}
+function starMap(){
+ flowers=[];rockets=[]
+ heading(1,'帮司机认个路',pick(['两只猫把导航坐没电了。','白猫把地图折成了纸飞机。','黑猫说它记得路，已经绕了三圈。'])+'<br>点亮窗外的星星，拼出回山顶的路。')
+ let points=marks[trip.route],map=$('map'),lit=new Set()
+ map.innerHTML='<svg viewBox="0 0 100 100"><path stroke="#ffddb366" stroke-width=".45" stroke-dasharray="1 2" d="M'+points.join(' L')+'"/><path id="thread" stroke="#ffdf91" stroke-width=".85" /></svg>'
+ $('status').textContent='已点亮 0 / '+points.length+'　·　顺序不限'
+ points.forEach(([x,y],i)=>{
+ let btn=document.createElement('button')
+ btn.style.left=x+'%';btn.style.top=y+'%';btn.setAttribute('aria-label','星星 '+(i+1));btn.textContent='✧'
+ btn.onclick=()=>{
+ if(lit.has(i))return
+ lit.add(i);trip.stars=lit.size;btn.disabled=true;btn.className='lit';btn.textContent='✦';sound([294,370,440,494,587,740,880][lit.size-1])
+ $('thread').setAttribute('d',points.map((p,j)=>j>0&&lit.has(j)&&lit.has(j-1)?'M'+points[j-1]+'L'+p:'').join(' '))
+ $('status').textContent='已点亮 '+lit.size+' / '+points.length
+ if(lit.size===points.length){
+ $('headline').textContent='找到山顶了！';$('dialogue').innerHTML=pick(['白猫说它早就知道路。<br>黑猫没说话，默默收起了地图。','恭喜你，临时领航员。<br>工资是两枚带毛的爪印。','两位司机同时松了口气。<br>并且同时否认刚才迷路了。'])
+ $('status').textContent=trip.route?'获得星章 · 北斗七星':'获得星章 · 猫耳山'
+ $('express').hidden=true;advance('穿过最后一段隧道 →',foggy)
+ }}
+ map.append(btn)
+ })
+}
+const mist=$('mist'),ink=mist.getContext('2d')
+let mode='',penID=null,prevPoint=null,paths=[],erased=new Set()
+function foggy(){
+ $('clearFog').hidden=false;
+ $('riftLabel').textContent='山顶线　/　多出来的一秒';stage=3;$('voyage').hidden=true;$('rift').hidden=false;mode='mist';penID=null;prevPoint=null;erased.clear()
+ $('cue').innerHTML='表怎么多走了一秒？<br>擦擦车窗，有只猫在对面写字。'
+ $('message').innerHTML=story.future[trip.route]
+ $('future').hidden=false;$('hintInk').hidden=true;$('sendInk').hidden=true
+ $('clearFog').textContent='请猫帮忙擦';$('clearFog').onclick=reveal
+ $('skipRift').textContent='继续去山顶 →';$('skipRift').onclick=leaveRift
+ mist.style.opacity=1;ink.globalCompositeOperation='source-over'
+ let f=ink.createLinearGradient(0,0,280,600);f.addColorStop(0,'#bcd5e5');f.addColorStop(.5,'#94b7d1');f.addColorStop(1,'#7396b7')
+ ink.fillStyle=f;ink.fillRect(0,0,696,600)
+ for(let i=0;i<45000;i++){ink.fillStyle=R()<.5?'#ffffff19':'#193c5a12';ink.fillRect(R()*696,R()*600,2,2)}
+ for(let i=0;i<230;i++){
+ let x=R()*696,y=R()*600,r=R()**4*7+1;ink.fillStyle='#45618533';ink.beginPath();ink.ellipse(x,y,r,r*1.28,0,0,T);ink.fill()
+ ink.fillStyle='#ffffffa6';ink.fillRect(x-r*.4,y-r*.52,r*.6,r*.44)}
+ for(let [x,y,a] of [[193,366,-.5],[373,273,.31],[432,116,-.29]]){
+ ink.save();ink.translate(x,y);ink.rotate(a);ink.fillStyle='#385e8059'
+ for(let [u,v,r] of [[0,8,31],[-38,-16,12],[-15,-36,14],[15,-36,14],[38,-16,12]]){
+ ink.beginPath();ink.ellipse(u,v,r,r*(u?1.3:.73),0,0,T);ink.fill()}
+ ink.restore()}
+ sound(494)
+}
+function reveal(){
+ if(mode!=='mist')return
+ mode='read';penID=null;mist.style.opacity=0;$('cue').innerHTML='信从明年寄来，邮戳只写了一个字。<br>「喵。」'
+ $('clearFog').hidden=true;$('sendInk').hidden=false;$('sendInk').disabled=false;$('sendInk').textContent='画一朵烟花回信';$('sendInk').onclick=drawStart
+ sound(659);setTimeout(()=>sound(988),180)
+}
+function resetInk(){
+ paths=[];prevPoint=null;penID=null;ink.globalCompositeOperation='source-over';ink.clearRect(0,0,696,600)
+ $('hintInk').hidden=false;$('sendInk').disabled=true
+}
+function drawStart(){
+ mode='draw';$('cue').innerHTML='画个笑脸、星星，或者随手涂两笔。<br>这幅画会在夜空里炸开。'
+ $('future').hidden=true;mist.style.opacity=1;resetInk()
+ $('clearFog').hidden=false;$('clearFog').textContent='重画';$('clearFog').onclick=resetInk
+ $('sendInk').textContent='寄往夜空 ↗';$('sendInk').onclick=sendDrawing
+ $('skipRift').textContent='让猫代画一朵 →';$('skipRift').onclick=()=>{
+ resetInk()
+ paths=[Array.from({length:201},(_,i)=>{let a=i*T/200,d=140+56*Math.cos(a*5);return [348+d*Math.sin(a),300-d*Math.cos(a)]})];sendDrawing()}
+}
+function trace(e){
+ if(e.pointerId!==penID)return
+ let r=mist.getBoundingClientRect(),x=Math.min(696,Math.max(0,(e.clientX-r.left)*696/r.width)),y=Math.min(600,Math.max(0,(e.clientY-r.top)*600/r.height))
+ let [u,v]=prevPoint||[x,y],dist=Math.hypot(x-u,y-v)
+ ink.lineCap='round';ink.beginPath();ink.moveTo(u,v);ink.lineTo(x+.01,y)
+ if(mode==='mist'){
+ ink.globalCompositeOperation='destination-out';ink.lineWidth=128;ink.stroke()
+ for(let j=0;j<15;j++)for(let i=0;i<17;i++)if(Math.hypot(i*40+28-x,j*40+20-y)<64)erased.add(i+17*j)
+ if(erased.size>65)reveal()
+ }else if(mode==='draw'){
+ $('hintInk').hidden=true;ink.lineWidth=6;ink.strokeStyle='#ffedaf';ink.shadowBlur=14;ink.shadowColor='#ffb448';ink.stroke();ink.shadowBlur=0
+ let count=Math.ceil(dist/4)||1
+ for(let j=1;j<=count;j++)paths.at(-1).push([u+(x-u)*j/count,v+(y-v)*j/count])
+ $('sendInk').disabled=paths.reduce((n,s)=>n+s.length,0)<9
+ }
+ prevPoint=[x,y]
+}
+mist.onpointerdown=e=>{
+ if(!['mist','draw'].includes(mode)||penID!==null)return
+ penID=e.pointerId;mist.setPointerCapture(penID);prevPoint=null;if(mode==='draw')paths.push([]);trace(e)}
+mist.onpointermove=trace
+mist.onlostpointercapture=mist.onpointercancel=mist.onpointerup=e=>{if(e.pointerId===penID){penID=null;prevPoint=null}}
+function sendDrawing(){
+ let pts=paths.flat(),lo=696,hi=0,top=600,bt=0
+ for(let [x,y] of pts){lo=Math.min(x,lo);hi=Math.max(x,hi);top=Math.min(y,top);bt=Math.max(y,bt)}
+ let norm=Math.max(hi-lo,bt-top,32)/2
+ trip.ink=Array.from({length:Math.min(240,pts.length)},(_,i)=>{
+ let [x,y]=pts[Math.floor(i*pts.length/Math.min(240,pts.length))];return [(x-(hi+lo)/2)/norm,(y-(top+bt)/2)/norm]})
+ leaveRift();$('dialogue').innerHTML='你的手绘烟花会先升空。<br>再选一组，给它伴个奏。'
+}
+function leaveRift(){
+ mode='';penID=null;$('rift').hidden=true;$('clearFog').hidden=false;$('voyage').hidden=false;packStation()
+}
+
+function packStation(){
+ heading(2,'第一束，听你的',story.guide)
+ options(packs,['满天金雨','双环与星星','藏了一只猫'],2,i=>{
+ trip.pack=i;let index=[0,1,2][i]
+ burst(W*.5,H*.32,S*.15,colors[index],0,patterns[i][2])
+ $('status').textContent=['山顶预报，今晚局部有金雨。','土星离得远，先把光环借来了。','猫说肖像费可以用小鱼干结算。'][i]
+ $('express').hidden=true;advance('点火，迎接 2027',()=>show())
+ })
+}
+$('express').onclick=()=>show()
+$('pass').onclick=()=>{
+ let route=trip.route<0?'山顶直达线':routes[trip.route],pack=packs[trip.pack]||'午夜特选'
+ let pic=document.createElement('canvas');pic.width=900;pic.height=1230
+ let pen=pic.getContext('2d');pen.fillStyle='#ffe7ba';pen.fillRect(0,0,900,1230)
+ let crop=Math.min(bg.width,bg.height*900/740);pen.drawImage(bg,(bg.width-crop)/2,0,crop,bg.height,0,0,900,740);skyExtra(pen,900,740,1700,trip.route)
+ function word(t,y,size,color='#15283e',font='Microsoft YaHei'){
+ pen.font=size+'px '+font+',sans-serif';pen.textAlign='center';pen.fillStyle=color;pen.fillText(t,450,y)}
+ word(trip.ink?'23 : 59 : 60    /    0 1 A':'M I D N I G H T   /   0 1 A',67,26,'#ffd797','Georgia')
+ word('零点缆车',186,107,'#ffe6ac','ink')
+ let points=marks[trip.route<0?0:trip.route]
+ if(trip.ink){
+ pen.save();pen.shadowColor='#ffad58';pen.shadowBlur=10;pen.fillStyle='#ffe5a0'
+ for(let [x,y] of trip.ink){pen.beginPath();pen.arc(450+x*115,343+y*115,3.9,0,T);pen.fill()}
+ pen.restore()
+}else if(trip.stars===points.length){
+ pen.strokeStyle='#ffe5ac';pen.lineWidth=2;pen.beginPath()
+ for(let [x,y] of points){pen.lineTo(150+x*6,200+y*2.75)}
+ pen.stroke()
+ for(let [x,y] of points){glow(pen,150+x*6,200+y*2.75,22,'#ffd298');pen.fillStyle='#fff3c9';pen.beginPath();pen.arc(150+x*6,200+y*2.75,5,0,T);pen.fill()}
+ }
+ word('2026    →    2027',820,60,'#8f3228','Georgia')
+ word(route+'   /   '+pack,890,36)
+ pen.setLineDash([9,10]);pen.strokeStyle='#ac6545';pen.beginPath();pen.moveTo(58,933);pen.lineTo(842,933);pen.stroke()
+ word(trip.fortune?'新年签  ·  '+trip.fortune:'期待今年可以见面。',1008,39,'#9e3721')
+ word([trip.stars===points.length?'星图已集齐':'',trip.letter?'信已签收':'',trip.wish?'愿望已送达':''].filter(Boolean).join('   ✦   ')||'山顶留念   ·   好友专座',1082,29)
+ word('№  0x07EB      /      '+story.code+'      /      01A',1171,27,'#94603e','monospace')
+ $('modal').hidden=false;$('card').parentElement.classList.add('pass')
+ $('card').innerHTML='<img alt="跨年纪念票" id="ticketPic"><button class="primary" id="save">保存纪念票</button><button id="redo">再坐一趟 ↗</button><small>也可长按图片保存 · 票上不会显示愿望内容</small>'
+ $('ticketPic').src=pic.toDataURL('image/png')
+ $('save').onclick=()=>{let a=document.createElement('a');a.href=$('ticketPic').src;a.download='零点缆车-'+route+'.png';a.click()}
+ $('redo').onclick=()=>{$('close').click();depart()}
+}
+
+function show(auto=false){
+$('rift').hidden=true;mode='';penID=null;$('clearFog').hidden=false
+stage=-1;$('voyage').hidden=true;document.body.classList.remove('riding','tracing')
+
+$('shell').close();$('dev').disabled=true
+if(auto){$('close').click();burst(W*.5,H*.27,S*.26,colors[0],0,'star')}
+
+
+document.body.classList.add('go');$('start').classList.add('punched');$('start').disabled=true;setTimeout(()=>$('start').hidden=true,910);$('chat').hidden=true
+playing=showing=true;jobs.forEach(clearTimeout);jobs=[];$('hero').hidden=true;$('menu').hidden=true;$('timer').hidden=true
+let delay=(auto||document.body.dataset.launched)?0:2020;document.body.dataset.launched="1"
+let wait=trip.ink&&!auto?3030+delay:0
+if(wait){
+ flowers=[];rockets=[];next=performance.now()+wait
+ jobs.push(setTimeout(()=>launch(W*.5,H*.32,Math.min(S*.34,H*.225),'#ffd08a','drawing'),delay))
+}
+for(let i=0;i<5;i++)jobs.push(setTimeout(()=>launch(W*(.12+i*.19),H*(.22+Math.abs(2-i)*.09),S*.27,colors[i],(patterns[trip.pack]||["palm","saturn","star","crackle","willow"])[i]),wait+i*165))
+jobs.push(setTimeout(()=>{$('hero').innerHTML='<div class="year">2027</div><h1 style="font-size:min(15vw,98px)">新年快乐</h1><div class="sub">期待今年可以见面。</div>';$('hero').hidden=false},wait+3050))
+jobs.push(setTimeout(()=>{$('hero').hidden=true;showing=false;$('dev').disabled=false;$('menu').hidden=false;tip(pick(['有人往你座位底下塞了封信','信在窗边，猫说不是它写的。','01A 乘客，有一封信等你拆。']))} ,wait+7200))}
+$('start').onclick=()=>{depart()};$('again').onclick=()=>show()
+c.onpointerdown=e=>stage!==1&&launch(e.clientX,Math.min(e.clientY,Y-24),S*(.16+R()*.15),colors[Math.floor(R()*5)])
+const target=Date.parse('2027-01-01T00:00:00+08:00')
+let prev=target-Date.now()
+function tick(){let d=target-Date.now(),s=Math.ceil(d/1000)
+if(d<=0){if(!playing){$('subtitle').textContent=story.after}$('timer').hidden=true;if(prev>0){show(true)}}
+else{$('clock').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(' : ');if(s<=10&&stage===3)$('riftLabel').textContent='距真实零点还有 '+s+' 秒';if(s<=10&&stage>=0){$('stops').textContent='距零点还有 '+s+' 秒 · 即将自动点火'}
+if(s<=10&&stage<0){$('timer').hidden=false;$('clock').textContent=s;$('menu').hidden=true}}
+prev=d}
+setTimeout(tick,0);setInterval(tick,250)
+let slips=[['靠窗签','坐车有窗，拍照有光。','宜挑一条没走过的路。'],['加餐签','结账的时候发现还有张券。','宜再来一份甜品。'],['准点签','刚到车站，车也刚到。','宜从容出门。'],['空白签','有一天，日历上什么安排都没有。','宜谁也不约。'],['返场签','喜欢的店重开，想见的人重逢。','宜坐老位置。'],['顺风签','回去的路，比来时轻快。','宜把窗户打开一点。'],['满电签','手机和你都能睡到满电。','宜关闭工作通知。'],['一次通过签','代码一遍就跑通，连你自己都不信。','宜先保存，再怀疑人生。'],['见面签','今年的“下次约”，终于有了具体日期。','宜直接发定位。'],['睡到自然醒签','闹钟请假，窗帘加班。','宜把早午饭合成一顿。'],['意外之财签','换季那件外套，口袋里还有钱。','宜先摸口袋再洗衣服。'],['饭搭子签','你说随便，对方刚好知道吃什么。','宜加一份脆薯。'],['早下班签','最后一分钟，没人说“等一下”。','宜提前收好充电线。'],['好天气签','想去海边的那天，刚好放晴。','宜临时起意。'],['快乐翻倍签','你的冷笑话，终于有人接得住了。','宜发给我试试。'],['松弛签','没回的消息，睡醒再说。','本签对我也有效。']],last=-1
+function page(id){
+let html=''
+if(id==='letter')html='<small>山顶缆车　/　'+story.code+'</small><h2>'+story.title+'</h2><p>'+story.start+'</p><p>'+story.mid+'</p><p>'+story.end+'<br>'+story.invite[0]+'</p><button class="primary" id="done">'+story.invite[1]+'</button>'
+if(id==='wish')html='<small>2027 · MAKE A WISH</small><h2>山顶愿望站</h2><p>'+story.wish+'<br>愿望不会上传，也不会保存。</p><form><input aria-label="愿望" autocomplete="off" maxlength="60" placeholder="希望今年……"><button class="primary">送往星空</button></form>'
+if(id==='luck'){let i;do{i=Math.floor(R()*slips.length)}while(i===last);last=i;let [name,a,b]=slips[i];trip.fortune=name;html='<small>✦　2027 · 第 '+String(i+1).padStart(2,'0')+' 签　✦</small><h2>'+name+'</h2><p>'+a+'<br>'+b+'</p><button class="primary" id="draw">再抽一张</button>'}
+$('card').innerHTML=html;$('modal').hidden=false
+if(id==='letter')$('done').onclick=()=>{trip.letter=true;$('close').click();tip(story.invite[2])}
+if(id==='luck')$('draw').onclick=()=>page('luck')
+if(id==='wish')$('card').querySelector('form').onsubmit=e=>{e.preventDefault();trip.wish=true;$('close').click();launch(W*.5,H*.26,S*.36,colors[0],'star');setTimeout(()=>{burst(W*.5,H*.26,S*.21,colors[3],0,'rings');tip(story.receipt)},1000)}}
+document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>page(el.dataset.page))
+$('close').onclick=()=>{$('card').parentElement.classList.remove('pass');$('modal').hidden=true;$('card').replaceChildren()}
+$('modal').onclick=e=>{if(e.target===$('modal'))$('close').click()};onkeydown=e=>{if(e.key==='Escape')$('close').click()}
+
+const shell=$('shell'),log=$('log')
+function printLine(msg,accent=false){
+ let row=document.createElement(accent?'b':'div');row.style.display='block';row.textContent=msg;log.append(row)
+ if(log.childElementCount>55)log.firstElementChild.remove()
+ log.scrollTop=log.scrollHeight
+}
+printLine('$ git log',true)
+printLine('fix   猫踩到了回车，差点提前跨年')
+printLine('feat  给你留了靠窗的位置')
+printLine('init  想约你吃饭，顺手写了个网页')
+printLine('点 cat 查看司机简历，点 1024 放烟花。')
+$('dev').onclick=()=>{shell.showModal();$('quit').focus();log.scrollTop=log.scrollHeight}
+$('quit').onclick=()=>shell.close()
+shell.onclick=e=>{if(e.target===shell){let r=shell.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shell.close()}}
+function execute(text){
+ let cmd=text.trim().toLowerCase();$('cmd').value=''
+ if(!cmd)return
+ printLine('$ '+cmd,true)
+ switch(cmd){
+ case 'help':printLine('git log  翻开发日记\ncat      看司机简历\nrun      放一轮烟花\n1024     放一朵特别的烟花\nwhoami   查看作者\nclear    清屏');break
+ case 'whoami':printLine('给你留座的那个人，兼本车唯一的技术支持。');break
+ case 'git log':printLine('e31c0de  fix: 猫踩到了回车，提前跨年了\nca72027  feat: 给你留个靠窗位\nf00d123  init: 想约你吃饭，顺手写了个网页');break
+ case 'cat':printLine('ฅ^•ﻌ•^ฅ　ฅ^•ﻌ•^ฅ\n黑猫负责驾驶，白猫负责撤销。\n驾龄合计 9 条命。');break
+case '1024':
+ shell.close();launch(W*.5,H*(playing?.32:.338),playing?S*.29:Math.min(S*.118,H*.056),'#ffd080','pixel');sound(784);break
+ case 'run':shell.close();['willow','star','saturn','crackle'].forEach((v,i)=>setTimeout(()=>launch(W*[.17,.77,.22,.84][i],H*(playing?.25+i*.05:.405),S*.19,colors[i],v),i*340));break
+ case 'clear':log.replaceChildren();break
+ default:printLine('这条命令还没写。敲 help 看看我写了哪些。')
+ }
+}
+$('promptForm').onsubmit=e=>{e.preventDefault();execute($('cmd').value)}
+$('keys').onclick=e=>{if(e.target.tagName==='BUTTON')execute(e.target.textContent)}
+</script></html>
+
+
+
