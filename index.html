@@ -358,16 +358,102 @@ article.pass:after{display:none}article.pass{padding:14px 14px 19px;width:min(94
 <div id="map" hidden></div>
 <div id="choice"><div id="status" aria-live="polite"></div><div id="rows"></div><button class="primary" id="advance">下一站</button><button id="express">直达山顶看烟花 →</button></div>
 </div>
-<section hidden id="modal"><article><button id="close" aria-label="关闭">×</button><div id="card"></div></article></section>
+<section hidden id="modal"><article><button id="close" aria-label="关闭弹窗">×</button><div id="card"></div></article></section>
+<style>
+html{color-scheme:dark;background:#060b21}
+body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #549bd5;outline-offset:3px}
+#modal{z-index:8;align-items:safe center;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+#modal article{color-scheme:light;max-width:100%}
+#close{width:40px;height:40px;color:#733728}
+#modal .pass #close{color:#fff}
+#modal input,#modal textarea{font-family:inherit;color:#10294a}
+#choice button,#menu button,#rift button,#music,#dev,#card button,#close{touch-action:manipulation}
+#menu nav{display:inline-flex;flex-wrap:nowrap;padding:5px;background:#0b1b35de;border-radius:19px;border:1px solid #ffdea858;box-shadow:0 5px 18px #0004;gap:2px;max-width:98vw}
+#menu nav button{border:0;background:none;box-shadow:none;color:#ffedca;backdrop-filter:none;border-radius:13px;min-height:44px;gap:5px;padding:8px clamp(7px,2.65vw,22px);flex-direction:column;font-size:13px;letter-spacing:.05em}
+#menu nav #pass{background:#f9d69c;color:#62251a}
+#menu nav svg{width:21px;height:21px;stroke-width:1.5}
+#menu nav button:hover{background:#fbdba728}
+#menu nav button.seen:after{content:"";position:absolute;right:15%;top:12%;background:#97e5cd;width:5px;height:5px;border-radius:50%}
+#menu nav button{position:relative}
+#tip{width:fit-content;margin:auto;background:#061327bd;border-radius:12px;display:block;line-height:1.6;letter-spacing:.1em;font-size:13px;padding:4px 10px}
+#menu nav #again{font-size:13px}
+#menu{padding-bottom:3px}
+#start{touch-action:manipulation}
+#stops{letter-spacing:.02em}
+#travel{padding-top:env(safe-area-inset-top)}
+#voyage #choice{bottom:max(3vh,env(safe-area-inset-bottom))}
+#rift>div{width:min(88vw,440px,58vh);min-width:min(280px,88vw)}
+#rift canvas{touch-action:none}
+#card .postTitle{margin:9px 0 3px;font-size:30px}
+#card .tease{margin:0 0 12px;font-size:14px}
+#paper{width:100%;text-align:left;padding:0 9px}
+#paper textarea,#paper input{border:1px solid #bd9066;border-radius:10px;background:#fffaf0bd;display:block;user-select:text;-webkit-user-select:text;width:100%;padding:12px;outline-offset:0;font-size:16px;margin:0}
+#paper textarea{resize:none;line-height:1.55;min-height:102px}
+#paper label{display:flex;align-items:center;gap:8px;min-height:42px;font-size:14px}
+#paper input[type=checkbox]{appearance:auto;width:18px;height:18px;accent-color:#a23222;flex-shrink:0}
+#count{float:right;font:12px monospace;color:#86684a;margin-top:5px}
+#paper .fine{display:block;font:12px/1.65 "Microsoft Yahei",sans-serif;color:#674a38;letter-spacing:.02em;margin:5px 0 12px}
+#paper .primary{margin:10px auto 0;display:flex;height:46px;width:100%}
+#paper button:disabled{opacity:.65}
+#paper [role=alert]{font-size:13px;color:#96291f;line-height:1.6}
+#paper .address{font-size:12px;margin-bottom:7px;color:#72462f}
+#stamp{width:50px;height:34px;stroke:#ae4a2d;margin:0 auto}
+#card .fortuneArt{width:70px;height:70px;display:block;margin:12px auto 2px;color:#ac402a}
+@media(max-width:365px){#menu nav button{padding:7px 6px;font-size:12px}#stops{font-size:11px;gap:4px}#stops i{width:19px}#paper{padding:0 3px}#paper label{font-size:13px}}
+@media(max-height:560px){#travel{padding-top:0}#voyage #choice{bottom:2vh}#menu nav button{flex-direction:row;padding:5px 8px}#menu nav{margin-top:5px}#modal{align-items:start}#menu nav svg{width:16px}#paper textarea{min-height:75px}#card .postTitle{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#start.punched:after{opacity:1}}
+</style>
+
 <script>
 const $=id=>document.getElementById(id),c=$('sky'),g=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),R=Math.random,T=2*Math.PI
 for(let j=0;j<16;j++)$('logo').innerHTML+='<path transform="rotate('+j*22.5+' 16 16)" d="M16 11V'+(j%2?6:2)+' M16 15v1"/>'
 let W,H,S,D,Y,flowers=[],rockets=[],playing=false,showing=false,next=0,muted=true,ac,beat=0
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+const lightDevice=quiet||navigator.hardwareConcurrency<=4
+let lastResize,glows=new Map(),noise,oldFocus,drawer,skyIndex=0
+const glyphs=[
+'M3 5h18v14H3zM3 6l9 7 9-7M3 19l6-8m12 8-6-8',
+'M9 2Q9 12 1 13Q9 13 9 22Q10 13 18 13Q10 12 9 2ZM18 2v6m-3-3h6',
+'M6 3h12v18H6zM9 7h6m-3 3 2 3-2 3-2-3z',
+'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2M6 12h5',
+'M3 10a9 9 0 1 1 1 7M3 4v6h6']
+const svgIcon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+document.querySelectorAll('#menu nav button').forEach((btn,i)=>{btn.innerHTML=svgIcon(glyphs[i])+(i===4?'重播':btn.textContent)})
+$('tip').setAttribute('role','status')
+$('modal').setAttribute('role','dialog');$('modal').setAttribute('aria-modal','true')
+$('modal').setAttribute('aria-label','山顶小站')
+function focusCard(){
+ if(!oldFocus)oldFocus=document.activeElement
+ $('modal').scrollTop=0;$('close').focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return
+ let root=!$('modal').hidden?$('modal'):!$('rift').hidden?$('rift'):null
+ if(!root)return
+ let items=[...root.querySelectorAll('button,input,textarea')].filter(x=>x.getClientRects().length&&!x.disabled)
+ if(!items.length)return
+ let i=items.indexOf(document.activeElement)
+ if(i===-1||i===0&&e.shiftKey||i===items.length-1&&!e.shiftKey){e.preventDefault();items[e.shiftKey?items.length-1:0].focus()}
+})
+function flag(id){document.querySelector('[data-page="'+id+'"]').classList.add('seen')}
+function refreshSky(){
+ if(document.hidden){if(ac)ac.suspend().catch(()=>{});return}
+ if(ac&&!muted)ac.resume().catch(()=>{})
+ tick()
+}
+document.addEventListener('visibilitychange',refreshSky)
+
 function glow(ctx,x,y,r,color,a=1){
+if(ctx===g&&r<=10){
+ let sprite=glows.get(color)
+ if(!sprite){sprite=document.createElement('canvas');sprite.width=sprite.height=32;glow(sprite.getContext('2d'),16,16,16,color);glows.set(color,sprite)}
+ ctx.globalAlpha=a;ctx.drawImage(sprite,x-r,y-r,r*2,r*2);ctx.globalAlpha=1;return
+}
 let grad=ctx.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,color.slice(0,7)+'00');ctx.globalAlpha=a;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.globalAlpha=1}
 const landSeed=Math.floor(R()*2147483647)
 function resize(){
-W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,2,Math.sqrt(3600000/(W*H)));S=Math.min(W,H);Y=H*.795
+W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio,2,Math.sqrt((lightDevice?1600000:3200000)/(W*H)));S=Math.min(W,H);Y=H*.795
 for(let ctx of [b,g]){ctx.canvas.width=W*D;ctx.canvas.height=H*D;ctx.scale(D,D)}
 let seed=landSeed,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 let grad=b.createLinearGradient(0,0,0,H)
@@ -428,7 +514,7 @@ for(let k=0;k<5;k++){
 for(let side of [0,1])for(let i=0;i<8;i++)pine(Math.abs(side*W-S*rand()*.2),H*.96,S*(.17+.22*rand()),'#07142d','#274368')
 for(let i=0;i<W*H*.14;i++){b.fillStyle=rand()<.5?'#fff7e014':'#00041b1a';b.fillRect(rand()*W,rand()*H,1,1)}
 }
-resize();onresize=resize
+resize();onresize=()=>{clearTimeout(lastResize);lastResize=setTimeout(()=>{if(W!==innerWidth||H!==innerHeight)resize()},130)}
 const colors=['#ffba57','#bf96ff','#ff838e','#77ccff','#ffd386']
 
 const styles=['willow','peony','rings','star','palm','saturn','crackle','chrysanthemum']
@@ -476,17 +562,17 @@ function burst(x,y,r,col,age=0,style=choose()){
  }else{
  for(let i=0;i<140;i++)dot(i*2.39996,Math.sqrt(1-R()**2)*(.83+R()*.24),style==='willow'?(i%4?'#ffbe51':'#ffec9c'):col,(style==='willow'?1.45:.94)+R()*.88)
  }
- flowers.push({x,y,r,col,pts,style,t:performance.now()-age});if(flowers.length>16)flowers.shift()
+ flowers.push({x,y,r,col,pts,style,t:performance.now()-age});if(flowers.length>(lightDevice?8:13))flowers.shift()
  if(!age)sound(0)}
-function launch(x,y,r,col,style=choose()){rockets.push({x,y,r,col,style,t:performance.now(),dx:(R()-.5)*S*.16});if(rockets.length>14)rockets.shift()}
+function launch(x,y,r,col,style=choose()){rockets.push({x,y,r,col,style,t:performance.now(),dx:(R()-.5)*S*.16});if(rockets.length>(lightDevice?6:10))rockets.shift()}
 function line(x,y,u,v,color,width,a){g.globalAlpha=a;g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
 let previousFrame=0
 function frame(now){
-if(now-previousFrame<15){requestAnimationFrame(frame);return}
+if(document.hidden||now-previousFrame<(stage===3||!$('modal').hidden||$('shell').open?85:lightDevice?31:15)){requestAnimationFrame(frame);return}
 previousFrame=now
 g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(bg,0,0,W,H);g.globalCompositeOperation='lighter'
 skyExtra(g,W,H,now,trip.route)
-if(stage<0&&now>next){let side=R()<.5?.18:.82;launch(W*(playing&&stage<0?R()*.8+.1:side+R()*.11-.055),H*(playing&&stage<0?.15+R()*.36:.39+R()*.06),S*(.13+R()*(playing?.18:.1)),colors[Math.floor(R()*5)]);next=now+(showing?310:stage>=0?2800:playing?1050:1420)}
+if(stage<0&&now>next&&!quiet&&$('modal').hidden&&!$('shell').open){let side=R()<.5?.18:.82;launch(W*(playing&&stage<0?R()*.8+.1:side+R()*.11-.055),H*(playing&&stage<0?.15+R()*.36:.39+R()*.06),S*(.13+R()*(playing?.18:.1)),colors[Math.floor(R()*5)]);next=now+(showing?310:stage>=0?2800:playing?1050:1420)}
 rockets=rockets.filter(o=>{let t=(now-o.t)/820;if(t>=1){burst(o.x,o.y,o.r,o.col,0,o.style);return false}
 let y=o.y+(Y-o.y)*(1-t)**1.6,x=o.x+o.dx*(1-t)
 for(let j=0;j<24;j++){let u=t-j*.006;if(u<0)break;let yy=o.y+(Y-o.y)*(1-u)**1.6;line(o.x+o.dx*(1-u)+R()*2,yy,o.x+o.dx*(1-u),yy+3,o.col,1.5,1-j/24)}
@@ -503,24 +589,24 @@ for(let [dx,dy,life,phase,color,delay,bx,by] of o.pts){
  let X=x+bx+dx*p,Z=y+by+dy*p+r*v*v*gravity,U=x+bx+dx*q,V=y+by+dy*q+r*u*u*gravity
  line(U,V,X,Z,color,shape?1.15:.82,a*.56)
  g.fillStyle=color
- if(!shape)for(let i=1;i<6;i++){g.globalAlpha=a*(1-i/6)*R();g.fillRect(X+(U-X)*i/6,Z+(V-Z)*i/6,1.25,1.4)}
+ if(!shape)for(let i=1;i<6;i+=lightDevice?2:1){g.globalAlpha=a*(1-i/6)*R();g.fillRect(X+(U-X)*i/6,Z+(V-Z)*i/6,1.25,1.4)}
  let twinkle=.69+.31*Math.sin(v*19+phase)
  g.globalAlpha=a*twinkle;g.fillRect(X-1.15,Z-1.15,2.3,2.3)
  g.fillStyle='#fff5dc';g.fillRect(X-.6,Z-.6,1.2,1.2)
  if(phase<(shape?2.8:1))glow(g,X,Z,5,color,a*twinkle*.79)}
 return true})
-for(let i=1;i<80;i++){g.globalAlpha=.28+i%4*.12;g.fillStyle='#fff7dd';g.beginPath();g.arc((i*157.82+now*.008)%W,(i*61.45+now*(.012+i%4*.005))%H,.5+i%5*.33,0,T);g.fill()}
+for(let i=1;i<(quiet?0:lightDevice?38:80);i++){g.globalAlpha=.28+i%4*.12;g.fillStyle='#fff7dd';g.beginPath();g.arc((i*157.82+now*.008)%W,(i*61.45+now*(.012+i%4*.005))%H,.5+i%5*.33,0,T);g.fill()}
 requestAnimationFrame(frame)}
 function opening(){burst(W*.17,H*(W<H?.395:.32),S*(W<H?.215:.275),colors[0],220,"willow");burst(W*.88,H*(W<H?.39:.37),S*.21,colors[1],45,"rings");burst(W*.79,H*.475,S*.11,colors[2],110,"peony")}
 opening();next=performance.now()+950;requestAnimationFrame(frame)
 function sound(hz){
-if(muted||!ac)return
+if(muted||!ac||document.hidden)return
 let gain=ac.createGain(),t=ac.currentTime,s
 if(hz){s=ac.createOscillator();s.frequency.value=hz;s.type='sine'}
-else{let buf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),a=buf.getChannelData(0),z=0;for(let i=0;i<a.length;i++)a[i]=z=z*.94+(R()-.5)*.1;s=ac.createBufferSource();s.buffer=buf}
+else{if(!noise){let buf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),a=buf.getChannelData(0),z=0;for(let i=0;i<a.length;i++)a[i]=z=z*.94+(R()-.5)*.1;noise=buf} s=ac.createBufferSource();s.buffer=noise}
 gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(hz?.045:.45,t+.024);gain.gain.exponentialRampToValueAtTime(.0001,t+(hz?3:.96));s.connect(gain).connect(ac.destination);s.start();s.stop(t+3.1)}
 function toggle(){
-try{ac??=new AudioContext();ac.resume();muted=!muted;if(!muted)sound(659)}catch{muted=true}
+try{ac??=new AudioContext();muted=!muted;if(muted){ac.suspend()}else{ac.resume();sound(659)}}catch{muted=true}
 icon()}
 function icon(){$('music').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4'+(muted?'M2 2l20 20':'')+'"/></svg>';$('music').classList.toggle('on',!muted);$('music').setAttribute('aria-label',muted?'开启声音':'静音')}
 const pick=xs=>xs[Math.floor(Math.random()*xs.length)]
@@ -569,7 +655,7 @@ function roll(){
  title:pick(['给靠窗的你','嘿，老朋友','写给 01A 座','趁烟花还没散','见字，先笑']),
  after:pick(['新年加开一班，正好等到你。','新年第一趟，给你留了窗边。','新年好，你的车票还热乎。']),
  future:[pick(['后来我们总算见上面了。<br>聊到店里打烊，<br>又在门口站了一个钟头。','后来那天看完晚霞，<br>我们又坐过了三站。<br>谁都没提醒谁。','后来我们拍了张合照。<br>两个人都闭着眼，<br>偏偏最喜欢这一张。','后来那顿饭真的约成了。<br>「随便吃点」这四个字，<br>最后点了满满一桌。']),pick(['后来那次说走就走的旅行，<br>我们真去了。<br>唯独忘了带充电器。','后来我们追了场流星雨。<br>只看到一颗。<br>还好许的愿不长。','后来我们去了海边。<br>日出没赶上，<br>早饭吃了两轮。','后来那趟旅行迷了路。<br>拐弯遇到一家小店，<br>好吃到又去了一次。'])],
- wish:pick(['写下来，或在心里默念。','假如明年有一天完全归你……','留个小愿望，只有你知道。','如果今晚有一颗星星听你的呢？']),
+ wish:pick(['写下来，或在心里默念。','假如明年有一天完全归你……','留个小愿望，写给明年的自己。','如果今晚有一颗星星听你的呢？']),
  receipt:pick(['愿望已送达，星星正在加班。','白猫已签收。没拆开，放心。','已交给流星，今晚顺风。','已装进夜空，只有你有钥匙。']),
  guide:pick(['司机负责捂耳朵，你负责挑烟花。','今晚的夜空，借给你当画布。','最后一个弯了，挑个出场方式吧。']),
  reaction:[pick(['黑猫偷偷把尾巴翘了起来。','黑猫把观景灯调暗了一格。','黑猫说这条路它闭着眼都……别！']),pick(['白猫把脸贴在了玻璃上。','白猫开始练习一秒许三个愿。','白猫把屋顶的天窗打开了。'])]}
@@ -592,7 +678,7 @@ const marks=[
 ]
 const icons=['M1 23 13 6l8 12 6-8 12 13H1ZM7 8Q17 -1 24 4T38 2M14 13l-2 4 4-1','M2 21 26 5M13 21 27 12M28 3l2 5 6 1-5 3 1 6-5-4-5 2 2-5-3-4 5 1Z','M4 22Q5 3 20 4Q35 3 36 22M12 24Q10 10 20 4Q30 10 28 24M20 4V26','M29 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M11 13C-20 36 56 7 29 9','M7 4 14 9Q20 7 26 9L33 4V18Q21 32 7 18ZM14 14v2M26 14v2M18 18l2 2 2-2']
 function skyExtra(ctx,w,h,t,route){
- if(route<0)return
+ if(route<0)return;if(quiet)t=1200
  ctx.save();ctx.globalCompositeOperation='lighter'
  if(route===0){
  for(let i=0;i<132;i++){
@@ -619,13 +705,14 @@ function options(labels,notes,offset,choose){
  labels.forEach((name,i)=>{
  let btn=document.createElement('button')
  btn.innerHTML='<svg viewBox="0 0 40 28"><path d="'+icons[offset+i]+'"/></svg>'+name+'<small>'+notes[i]+'</small>'
- btn.onclick=()=>{sound([392,494,587][i]);for(let el of $('rows').children)el.classList.toggle('selected',el===btn);choose(i)}
+ btn.setAttribute('aria-pressed','false');btn.onclick=()=>{for(let el of $('rows').children)el.setAttribute('aria-pressed',String(el===btn));sound([392,494,587][i]);for(let el of $('rows').children)el.classList.toggle('selected',el===btn);choose(i)}
  $('rows').append(btn)
  })
 }
 function advance(text,fn){$('advance').hidden=false;$('advance').textContent=text;$('advance').onclick=fn}
 function depart(){
- if(playing)roll()
+ drawer=null;
+ if(playing)roll();document.querySelectorAll('#menu .seen').forEach(el=>el.classList.remove('seen'));draft=null
  delete document.body.dataset.launched
  flowers=[];rockets=[];next=performance.now()+1900
  if(!ac)toggle()
@@ -774,21 +861,22 @@ $('pass').onclick=()=>{
  word(route+'   /   '+pack,890,36)
  pen.setLineDash([9,10]);pen.strokeStyle='#ac6545';pen.beginPath();pen.moveTo(58,933);pen.lineTo(842,933);pen.stroke()
  word(trip.fortune?'新年签  ·  '+trip.fortune:'期待今年可以见面。',1008,39,'#9e3721')
- word([trip.stars===points.length?'星图已集齐':'',trip.letter?'信已签收':'',trip.wish?'愿望已送达':''].filter(Boolean).join('   ✦   ')||'山顶留念   ·   好友专座',1082,29)
+ word([trip.stars===points.length?'星图已集齐':'',trip.letter?'信已签收':'',trip.wish?'已许愿':''].filter(Boolean).join('   ✦   ')||'山顶留念   ·   好友专座',1082,29)
  word('№  0x07EB      /      '+story.code+'      /      01A',1171,27,'#94603e','monospace')
  $('modal').hidden=false;$('card').parentElement.classList.add('pass')
  $('card').innerHTML='<img alt="跨年纪念票" id="ticketPic"><button class="primary" id="save">保存纪念票</button><button id="redo">再坐一趟 ↗</button><small>也可长按图片保存 · 票上不会显示愿望内容</small>'
- $('ticketPic').src=pic.toDataURL('image/png')
+ $('ticketPic').src=pic.toDataURL('image/png');focusCard()
  $('save').onclick=()=>{let a=document.createElement('a');a.href=$('ticketPic').src;a.download='零点缆车-'+route+'.png';a.click()}
  $('redo').onclick=()=>{$('close').click();depart()}
 }
 
 function show(auto=false){
+ clearTimeout(notice);
 $('rift').hidden=true;mode='';penID=null;$('clearFog').hidden=false
 stage=-1;$('voyage').hidden=true;document.body.classList.remove('riding','tracing')
 
 $('shell').close();$('dev').disabled=true
-if(auto){$('close').click();burst(W*.5,H*.27,S*.26,colors[0],0,'star')}
+if(auto){if($('words')&&!posting)draft=$('words').value;if(!posting)$('close').click();burst(W*.5,H*.27,S*.26,colors[0],0,'star')}
 
 
 document.body.classList.add('go');$('start').classList.add('punched');$('start').disabled=true;setTimeout(()=>$('start').hidden=true,910);$('chat').hidden=true
@@ -801,29 +889,80 @@ if(wait){
 }
 for(let i=0;i<5;i++)jobs.push(setTimeout(()=>launch(W*(.12+i*.19),H*(.22+Math.abs(2-i)*.09),S*.27,colors[i],(patterns[trip.pack]||["palm","saturn","star","crackle","willow"])[i]),wait+i*165))
 jobs.push(setTimeout(()=>{$('hero').innerHTML='<div class="year">2027</div><h1 style="font-size:min(15vw,98px)">新年快乐</h1><div class="sub">期待今年可以见面。</div>';$('hero').hidden=false},wait+3050))
-jobs.push(setTimeout(()=>{$('hero').hidden=true;showing=false;$('dev').disabled=false;$('menu').hidden=false;tip(pick(['有人往你座位底下塞了封信','信在窗边，猫说不是它写的。','01A 乘客，有一封信等你拆。']))} ,wait+7200))}
+jobs.push(setTimeout(()=>{$('hero').hidden=true;showing=false;$('dev').disabled=false;$('menu').hidden=false;tip(pick(['有人往你座位底下塞了封信','信在窗边，猫说不是它写的。','01A 乘客，有一封信等你拆。']))} ,wait+6450))}
 $('start').onclick=()=>{depart()};$('again').onclick=()=>show()
 c.onpointerdown=e=>stage!==1&&launch(e.clientX,Math.min(e.clientY,Y-24),S*(.16+R()*.15),colors[Math.floor(R()*5)])
 const target=Date.parse('2027-01-01T00:00:00+08:00')
 let prev=target-Date.now()
-function tick(){let d=target-Date.now(),s=Math.ceil(d/1000)
-if(d<=0){if(!playing){$('subtitle').textContent=story.after}$('timer').hidden=true;if(prev>0){show(true)}}
+let remainingSeconds;function tick(){let d=target-Date.now(),s=Math.ceil(d/1000);if(remainingSeconds===s)return;remainingSeconds=s
+if(d<=0){if(!playing&&prev!==0&&$('subtitle').textContent!==story.after){$('subtitle').textContent=story.after}$('timer').hidden=true;if(prev>0){show(true)}}
 else{$('clock').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(' : ');if(s<=10&&stage===3)$('riftLabel').textContent='距真实零点还有 '+s+' 秒';if(s<=10&&stage>=0){$('stops').textContent='距零点还有 '+s+' 秒 · 即将自动点火'}
 if(s<=10&&stage<0){$('timer').hidden=false;$('clock').textContent=s;$('menu').hidden=true}}
 prev=d}
-setTimeout(tick,0);setInterval(tick,250)
+setTimeout(tick,0);setInterval(()=>{if(!document.hidden)tick()},250)
 let slips=[['靠窗签','坐车有窗，拍照有光。','宜挑一条没走过的路。'],['加餐签','结账的时候发现还有张券。','宜再来一份甜品。'],['准点签','刚到车站，车也刚到。','宜从容出门。'],['空白签','有一天，日历上什么安排都没有。','宜谁也不约。'],['返场签','喜欢的店重开，想见的人重逢。','宜坐老位置。'],['顺风签','回去的路，比来时轻快。','宜把窗户打开一点。'],['满电签','手机和你都能睡到满电。','宜关闭工作通知。'],['一次通过签','代码一遍就跑通，连你自己都不信。','宜先保存，再怀疑人生。'],['见面签','今年的“下次约”，终于有了具体日期。','宜直接发定位。'],['睡到自然醒签','闹钟请假，窗帘加班。','宜把早午饭合成一顿。'],['意外之财签','换季那件外套，口袋里还有钱。','宜先摸口袋再洗衣服。'],['饭搭子签','你说随便，对方刚好知道吃什么。','宜加一份脆薯。'],['早下班签','最后一分钟，没人说“等一下”。','宜提前收好充电线。'],['好天气签','想去海边的那天，刚好放晴。','宜临时起意。'],['快乐翻倍签','你的冷笑话，终于有人接得住了。','宜发给我试试。'],['松弛签','没回的消息，睡醒再说。','本签对我也有效。']],last=-1
+const inbox=''
+const sharedEnabled=!!inbox
+let posting=false,draft=null
+function wishCard(){
+ return '<svg id="stamp" viewBox="0 0 50 34"><path d="M3 27L15 9l8 11 10-16 14 23H3Zm7-10 6 1 2-4m10-1 5 2 4-5M4 6h6M7 3v6M7 31h36"/></svg><h2 class="postTitle">山顶愿望站</h2><p class="tease">'+story.wish+'</p><form id="paper" autocomplete="off"><div class="address">寄往 2027 <span id="count">0 / 120</span></div><textarea rows="3" id="words" maxlength="120" aria-label="愿望" placeholder="希望今年……" spellcheck="false"></textarea>'+
+ (sharedEnabled?'<label><input type="checkbox" id="shareWish">也把愿望寄给网页作者</label><div id="writer" hidden><input id="alias" maxlength="16" aria-label="署名（选填）" placeholder="署名（选填，留空即不署名）"></div>':'')+
+ '<div class="fine" id="explain">默认只在本页放烟花，愿望不上传、不保存。也可以在心里默念。</div><div id="feedback" role="alert"></div><button class="primary" id="sendWish">只放烟花</button></form>'
+}
+function setupWish(){
+ const form=$('paper'),words=$('words'),share=$('shareWish'),feedback=$('feedback'),submit=$('sendWish'),alias=$('alias')
+ function update(){
+ $('count').textContent=words.value.length+' / 120'
+ if(share){
+ $('writer').hidden=!share.checked
+ $('explain').textContent=share.checked?'勾选后点击寄出，愿望和选填署名将由 Formspree 保存，网页作者可在后台查看。不会公开。请勿填写敏感信息。':'只在本页放烟花，愿望不上传、不保存。也可以在心里默念。'
+ submit.textContent=share.checked?'寄给作者并放烟花':'只放烟花'
+ }}
+ if(share)share.onchange=()=>{feedback.textContent='';update()}
+ words.oninput=()=>{if(feedback.textContent.startsWith('先写下'))feedback.textContent='';update()}
+ if(draft){words.value=draft;draft=null}
+ update()
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ if(posting)return
+ let shared=!!share?.checked
+ if(shared){
+ let wish=words.value.trim()
+ if(!wish){feedback.textContent='先写下一句愿望，或取消勾选，留在心里。';words.focus();return}
+ posting=true;feedback.textContent='';submit.textContent='正在寄送…'
+ let controls=[submit,share,words,alias,$('close')]
+ for(let el of controls)el.disabled=true
+ let ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),12000)
+ try{
+ let res=await fetch(inbox,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({wish,signature:alias.value.trim()}),credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal})
+ if(!res.ok)throw Error('rejected')
+ let result=await res.json()
+ if(result.error||result.errors?.length||result.ok===false)throw Error('rejected')
+ }catch(err){
+ feedback.textContent=err.message==='rejected'?'未寄出。可以稍后重试，或取消勾选只放烟花。':'暂时无法确认是否送达，文字已保留。重试可能重复寄出。'
+ update();return
+ }finally{
+ clearTimeout(timeout);posting=false;for(let el of controls)el.disabled=false
+ }}
+ trip.wish=true;flag('wish');$('close').click()
+ launch(W*.5,H*.26,S*.36,colors[0],'star')
+ let receipt=shared?'愿望已寄给网页作者。':'只放了烟花，愿望留给自己。'
+ tip(receipt)
+ jobs.push(setTimeout(()=>burst(W*.5,H*.26,S*.21,colors[3],0,'rings'),930))
+ }
+}
+
 function page(id){
 let html=''
 if(id==='letter')html='<small>山顶缆车　/　'+story.code+'</small><h2>'+story.title+'</h2><p>'+story.start+'</p><p>'+story.mid+'</p><p>'+story.end+'<br>'+story.invite[0]+'</p><button class="primary" id="done">'+story.invite[1]+'</button>'
-if(id==='wish')html='<small>2027 · MAKE A WISH</small><h2>山顶愿望站</h2><p>'+story.wish+'<br>愿望不会上传，也不会保存。</p><form><input aria-label="愿望" autocomplete="off" maxlength="60" placeholder="希望今年……"><button class="primary">送往星空</button></form>'
-if(id==='luck'){let i;do{i=Math.floor(R()*slips.length)}while(i===last);last=i;let [name,a,b]=slips[i];trip.fortune=name;html='<small>✦　2027 · 第 '+String(i+1).padStart(2,'0')+' 签　✦</small><h2>'+name+'</h2><p>'+a+'<br>'+b+'</p><button class="primary" id="draw">再抽一张</button>'}
+if(id==='wish')html=wishCard()
+if(id==='luck'){if(!drawer?.length){drawer=shuffled(slips.map((v,i)=>i));if(drawer.at(-1)===last)drawer.reverse()}let i=drawer.pop();last=i;let [name,a,b]=slips[i];flag('luck');trip.fortune=name;html='<small>✦　2027 · 第 '+String(i+1).padStart(2,'0')+' 签　✦</small><h2>'+name+'</h2><p>'+a+'<br>'+b+'</p><button class="primary" id="draw">再抽一张</button>'}
 $('card').innerHTML=html;$('modal').hidden=false
-if(id==='letter')$('done').onclick=()=>{trip.letter=true;$('close').click();tip(story.invite[2])}
+if(id==='letter')$('done').onclick=()=>{flag('letter');trip.letter=true;$('close').click();tip(story.invite[2])}
 if(id==='luck')$('draw').onclick=()=>page('luck')
-if(id==='wish')$('card').querySelector('form').onsubmit=e=>{e.preventDefault();trip.wish=true;$('close').click();launch(W*.5,H*.26,S*.36,colors[0],'star');setTimeout(()=>{burst(W*.5,H*.26,S*.21,colors[3],0,'rings');tip(story.receipt)},1000)}}
+if(id==='wish')setupWish();focusCard()}
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>page(el.dataset.page))
-$('close').onclick=()=>{$('card').parentElement.classList.remove('pass');$('modal').hidden=true;$('card').replaceChildren()}
+$('close').onclick=()=>{if(posting)return;$('card').parentElement.classList.remove('pass');$('modal').hidden=true;$('card').replaceChildren();oldFocus?.focus({preventScroll:true});oldFocus=null}
 $('modal').onclick=e=>{if(e.target===$('modal'))$('close').click()};onkeydown=e=>{if(e.key==='Escape')$('close').click()}
 
 const shell=$('shell'),log=$('log')
